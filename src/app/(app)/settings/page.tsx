@@ -39,7 +39,7 @@ export default async function SettingsPage({
       : null;
 
   return (
-    <div className="max-w-4xl space-y-6">
+    <div className="space-y-6">
       <div className="space-y-2 border-b border-border/70 pb-4">
         <Breadcrumbs items={[{ label: "Proyectos", href: "/projects" }, { label: "Ajustes" }]} />
         <h1 className="page-title">Ajustes</h1>
