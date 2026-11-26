@@ -4,13 +4,19 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EntrarScreen } from "./entrar-screen";
 
-vi.mock("@/lib/auth/actions", () => ({
+const mocks = vi.hoisted(() => ({
   signIn: vi.fn(async () => ({})),
   signUp: vi.fn(async () => ({})),
+  resendConfirmation: vi.fn(async () => ({
+    ok: true,
+    message: "Reenviamos el correo de confirmación. Revisa tu bandeja de entrada y tu carpeta de spam.",
+  })),
   requestPasswordReset: vi.fn(async () => ({
     message: "Si hay una cuenta con ese correo, te enviamos un enlace.",
   })),
 }));
+
+vi.mock("@/lib/auth/actions", () => mocks);
 
 describe("EntrarScreen", () => {
   afterEach(() => {
@@ -90,5 +96,46 @@ describe("EntrarScreen", () => {
     expect(
       screen.getByText("Tu contraseña se actualizó correctamente. Ya puedes iniciar sesión."),
     ).toBeTruthy();
+  });
+
+  it("muestra el botón para reenviar confirmación tras registrar una cuenta y llama a resendConfirmation", async () => {
+    mocks.signUp.mockResolvedValueOnce({
+      ok: true,
+      message: "Te enviamos un correo para confirmar tu cuenta. Ábrelo y vuelve a iniciar sesión.",
+    });
+    const user = userEvent.setup();
+    render(<EntrarScreen initialMode="signup" />);
+
+    await user.selectOptions(screen.getByLabelText("¿Qué perfil te describe mejor?"), "researcher");
+    await user.type(screen.getByLabelText("Correo institucional o de trabajo"), "cristian@frsko.com");
+    await user.type(screen.getByLabelText("Contraseña"), "Password123!");
+    await user.click(screen.getByRole("button", { name: "Crear cuenta DEMO" }));
+
+    expect(
+      await screen.findByText(
+        "Te enviamos un correo para confirmar tu cuenta. Ábrelo y vuelve a iniciar sesión.",
+      ),
+    ).toBeTruthy();
+
+    const resendBtn = screen.getByRole("button", { name: "Reenviar confirmación" });
+    await user.click(resendBtn);
+
+    expect(
+      await screen.findByText(
+        "Reenviamos el correo de confirmación. Revisa tu bandeja de entrada y tu carpeta de spam.",
+      ),
+    ).toBeTruthy();
+    expect(mocks.resendConfirmation).toHaveBeenCalledTimes(1);
+  });
+
+  it("muestra un mensaje claro cuando Supabase redirige con #error_code=otp_expired", async () => {
+    window.location.hash =
+      "#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired";
+    render(<EntrarScreen />);
+
+    expect(
+      await screen.findByText("El enlace de tu correo ya venció o fue usado. Solicita uno nuevo."),
+    ).toBeTruthy();
+    expect(window.location.hash).toBe("");
   });
 });

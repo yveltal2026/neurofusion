@@ -113,11 +113,99 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
     console.error("signUp falló", { code: error.code, status: error.status });
     return { error: authErrorMessage(error, "No pudimos crear tu cuenta. Inténtalo de nuevo en unos minutos.") };
   }
+  // Cuando el correo ya existe y la confirmación está activa, Supabase devuelve user con identities: [] sin error ni correo.
+  if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    return {
+      error: "Ya existe una cuenta con ese correo. Inicia sesión o restablece tu contraseña.",
+    };
+  }
   // Con confirmación de correo activa no hay sesión todavía.
   if (!data.session) {
-    return { message: "Te enviamos un correo para confirmar tu cuenta. Ábrelo y vuelve a iniciar sesión." };
+    return {
+      ok: true,
+      message: "Te enviamos un correo para confirmar tu cuenta. Ábrelo y vuelve a iniciar sesión.",
+    };
   }
   redirect("/projects");
+}
+
+const RESEND_WINDOW_MS = 15 * 60_000;
+
+/** Reenvía el correo de confirmación de cuenta para un registro pendiente. */
+export async function resendConfirmation(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  if (!isSupabaseConfigured()) {
+    return { error: "Falta configurar Supabase (.env.local) para reenviar el correo." };
+  }
+  const parsed = resetRequestSchema.safeParse({ email: formData.get("email") });
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const email = parsed.data.email.toLowerCase();
+
+  const h = await headers();
+  const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || "desconocida";
+  const byEmail = rateLimit(`resend:email:${email}`, 3, RESEND_WINDOW_MS);
+  const byIp = rateLimit(`resend:ip:${ip}`, 10, RESEND_WINDOW_MS);
+  if (!byEmail.ok || !byIp.ok) {
+    return { error: "Hiciste varios intentos seguidos. Espera unos minutos e inténtalo de nuevo." };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email,
+    options: {
+      emailRedirectTo: `${await origin()}/auth/callback`,
+    },
+  });
+  if (error) {
+    console.error("resendConfirmation falló", { code: error.code, status: error.status });
+    return { error: authErrorMessage(error, "No pudimos reenviar el correo. Inténtalo de nuevo en unos minutos.") };
+  }
+  return {
+    ok: true,
+    message: "Reenviamos el correo de confirmación. Revisa tu bandeja de entrada y tu carpeta de spam.",
+  };
+}
+
+const ALLOWED_OTP_TYPES = ["signup", "recovery", "email", "magiclink", "email_change"] as const;
+type AllowedOtpType = (typeof ALLOWED_OTP_TYPES)[number];
+
+function isAllowedOtpType(value: string): value is AllowedOtpType {
+  return (ALLOWED_OTP_TYPES as readonly string[]).includes(value);
+}
+
+/**
+ * Canjea un `token_hash` vía POST (acción de usuario) para evitar que escáneres de correo
+ * como Outlook Safe Links consuman el token en una petición GET automática.
+ */
+export async function confirmEmailToken(
+  _prev: AuthState,
+  formData: FormData,
+): Promise<AuthState> {
+  if (!isSupabaseConfigured()) {
+    return { error: "Falta configurar Supabase (.env.local) para verificar el enlace." };
+  }
+  const tokenHash = String(formData.get("token_hash") ?? "").trim();
+  const rawType = String(formData.get("type") ?? "").trim();
+  if (!tokenHash || !isAllowedOtpType(rawType)) {
+    return { error: "El enlace de verificación está incompleto o no es válido." };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.verifyOtp({
+    token_hash: tokenHash,
+    type: rawType,
+  });
+  if (error) {
+    console.error("confirmEmailToken falló", { code: error.code, status: error.status, type: rawType });
+    return {
+      error:
+        rawType === "recovery"
+          ? "Este enlace ya venció o ya fue utilizado. Solicita uno nuevo para restablecer tu contraseña."
+          : "Este enlace ya venció o no es válido. Vuelve a intentar o solicita un nuevo correo.",
+    };
+  }
+
+  redirect(rawType === "recovery" ? "/reset-password" : safeNext(formData.get("next")));
 }
 
 export async function signInWithGoogle(formData: FormData) {

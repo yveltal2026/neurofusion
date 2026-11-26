@@ -1,7 +1,13 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { requestPasswordReset, signIn, signUp, type AuthState } from "@/lib/auth/actions";
+import {
+  requestPasswordReset,
+  resendConfirmation,
+  signIn,
+  signUp,
+  type AuthState,
+} from "@/lib/auth/actions";
 import { AUDIENCE_OPTIONS } from "@/lib/plans/quotas";
 
 const initialState: AuthState = {};
@@ -22,9 +28,15 @@ export function EntrarScreen({
   const [email, setEmail] = useState("");
   const [audienceSegment, setAudienceSegment] = useState("");
   const [emailError, setEmailError] = useState<string | null>(null);
+  const [hashError, setHashError] = useState<string | null>(null);
+  const [signupSource, setSignupSource] = useState<"signup" | "resend">("signup");
 
   const [loginState, loginAction, loginPending] = useActionState(signIn, initialState);
   const [signupState, signupAction, signupPending] = useActionState(signUp, initialState);
+  const [resendState, resendAction, resendPending] = useActionState(
+    resendConfirmation,
+    initialState,
+  );
   const [resetState, resetAction, resetPending] = useActionState(requestPasswordReset, initialState);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -81,7 +93,8 @@ export function EntrarScreen({
   const isLogin = mode === "login";
   const isSignup = mode === "signup";
   const isReset = mode === "reset";
-  const activeState = isLogin ? loginState : isSignup ? signupState : resetState;
+  const activeSignupState = signupSource === "resend" ? resendState : signupState;
+  const activeState = isLogin ? loginState : isSignup ? activeSignupState : resetState;
   const pending = isLogin ? loginPending : isSignup ? signupPending : resetPending;
 
   function handleEmailContinue(e: React.FormEvent) {
@@ -96,15 +109,34 @@ export function EntrarScreen({
     setStep("password");
   }
 
+  useEffect(() => {
+    const rawHash = window.location.hash;
+    if (!rawHash || rawHash.length < 2) return;
+    const params = new URLSearchParams(rawHash.slice(1));
+    const code = params.get("error_code");
+    const err = params.get("error");
+    if (!code && !err) return;
+    const message =
+      code === "otp_expired" || err === "access_denied"
+        ? "El enlace de tu correo ya venció o fue usado. Solicita uno nuevo."
+        : "No se pudo validar el enlace del correo. Solicita uno nuevo e inténtalo otra vez.";
+    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    const id = window.setTimeout(() => setHashError(message), 0);
+    return () => window.clearTimeout(id);
+  }, []);
+
   function switchMode(target: "login" | "signup" | "reset") {
     setMode(target);
     setEmailError(null);
+    setHashError(null);
+    setSignupSource("signup");
     if (target === "login") setStep("email");
   }
 
   const errorMessage =
     emailError ??
     activeState.error ??
+    hashError ??
     (urlError === "config"
       ? "Falta configurar Supabase (.env.local) para autenticar usuarios."
       : urlError
@@ -188,6 +220,24 @@ export function EntrarScreen({
             >
               {statusMessage}
             </div>
+          ) : null}
+
+          {isSignup && (signupState.ok || signupSource === "resend") && email.trim() ? (
+            <form
+              action={resendAction}
+              onSubmit={() => setSignupSource("resend")}
+              className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-white/75"
+            >
+              <input type="hidden" name="email" value={email.trim()} />
+              <span>¿No llegó el correo?</span>
+              <button
+                type="submit"
+                disabled={resendPending}
+                className="cursor-pointer font-semibold text-[#ffb000] transition hover:text-[#ffbe2e] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {resendPending ? "Reenviando…" : "Reenviar confirmación"}
+              </button>
+            </form>
           ) : null}
 
           {isLogin ? (
@@ -274,7 +324,12 @@ export function EntrarScreen({
               </form>
             )
           ) : isSignup ? (
-            <form key="signup-form" action={signupAction} className="mt-5 space-y-3.5">
+            <form
+              key="signup-form"
+              action={signupAction}
+              onSubmit={() => setSignupSource("signup")}
+              className="mt-5 space-y-3.5"
+            >
               <p className="rounded-xl border border-[#ffb000]/25 bg-[#ffb000]/10 px-3 py-2 text-xs text-[#ffd275]">
                 Cuenta DEMO gratuita: incluye 30 créditos iniciales (+30 al completar tu bienvenida).
               </p>
