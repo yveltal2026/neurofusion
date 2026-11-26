@@ -41,12 +41,14 @@ export function MembershipHub({
   ledger,
   requests,
   limitBanner,
+  embedded = false,
 }: {
   billing: OrgBillingSummary;
   userEmail: string;
   ledger: CreditLedgerRow[];
   requests: MembershipRequestRow[];
   limitBanner?: string;
+  embedded?: boolean;
 }) {
   const audience = getAudienceOption(billing.audienceSegment);
   const academic = isAcademicAudience(billing.audienceSegment);
@@ -77,16 +79,22 @@ export function MembershipHub({
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-muted px-3 py-1 text-xs font-semibold text-heading">
             Perfil registrado: {audience.label}
           </span>
-          <h1 className="page-title mt-3">Plan, Créditos y Membresía</h1>
+          {embedded ? (
+            <h2 className="mt-3 text-xl font-bold text-heading">Plan, Créditos y Membresía</h2>
+          ) : (
+            <h1 className="page-title mt-3">Plan, Créditos y Membresía</h1>
+          )}
           <p className="mt-2 max-w-2xl text-muted">
             {academic
               ? "Opciones diseñadas para docencia, aulas e investigación universitaria según tu registro."
               : "Opciones pensadas para consultores, marcas, agencias y equipos de investigación."}
           </p>
         </div>
-        <Link href="/projects" className={buttonClass("secondary")}>
-          Volver a Proyectos
-        </Link>
+        {!embedded ? (
+          <Link href="/projects" className={buttonClass("secondary")}>
+            Volver a Proyectos
+          </Link>
+        ) : null}
       </div>
 
       {limitBanner === "studies" ? (

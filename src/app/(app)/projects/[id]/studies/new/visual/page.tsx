@@ -17,7 +17,7 @@ export default async function NewVisualStudyPage({ params, searchParams }: PageP
       <div>
         <Breadcrumbs items={newStudyCrumbs(id, project.name, "Análisis visual")} />
         <h1 className="mt-1 text-3xl font-bold tracking-tight">Nuevo análisis visual con IA</h1>
-        <p className="mt-1 text-sm text-muted">Evalúa piezas gráficas o el recorrido de compra de uno o varios sitios.</p>
+        <p className="mt-1 text-sm text-muted">Evalúa piezas gráficas, anuncios, banners o empaques y compara variantes con IA.</p>
       </div>
       <Card>
         <NewVisualStudyForm projectId={project.id} />

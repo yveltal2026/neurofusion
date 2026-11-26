@@ -5,6 +5,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { FilePicker } from "@/components/ui/file-picker";
+import { CREDIT_COSTS } from "@/lib/plans/quotas";
 import {
   createSeoStudy,
   generateSeoPlan,
@@ -144,7 +145,9 @@ export function LiveAuditForm({ studyId }: { studyId: string }) {
       <input type="hidden" name="studyId" value={studyId} />
       {state.error ? <Alert tone="error">{state.error}</Alert> : null}
       <Button type="submit" disabled={pending}>
-        {pending ? "Auditando… (hasta 90 s)" : "Auditar ahora"}
+        {pending
+          ? "Auditando… (hasta 90 s)"
+          : `Auditar ahora · ${CREDIT_COSTS.seo_audit.cost} créditos`}
       </Button>
     </form>
   );
@@ -210,8 +213,8 @@ export function SeoPlanForm({
         {pending
           ? "Redactando… (puede tardar un minuto)"
           : hasPlan
-            ? "Volver a generar el plan con IA"
-            : "Generar plan de acción con IA"}
+            ? `Volver a generar el plan con IA · ${CREDIT_COSTS.ai_analysis.cost} créditos`
+            : `Generar plan de acción con IA · ${CREDIT_COSTS.ai_analysis.cost} créditos`}
       </Button>
     </form>
   );

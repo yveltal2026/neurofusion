@@ -105,7 +105,7 @@ export default async function ProjectsPage({
           canCreateMoreProjects ? (
             <NewProjectDialog />
           ) : (
-            <Link href="/membresia" className={buttonClass("secondary")}>
+            <Link href="/settings#membresia" className={buttonClass("secondary")}>
               Ampliar plan ({billing.usage.projectsCount}/{billing.limits.maxProjects} proyecto)
             </Link>
           )
@@ -139,8 +139,8 @@ export default async function ProjectsPage({
             canCreateMoreProjects ? (
               <NewProjectDialog />
             ) : (
-              <Link href="/membresia" className={buttonClass("secondary")}>
-                Ir a Membresía
+              <Link href="/settings#membresia" className={buttonClass("secondary")}>
+                Ir a Membresía en Ajustes
               </Link>
             )
           }

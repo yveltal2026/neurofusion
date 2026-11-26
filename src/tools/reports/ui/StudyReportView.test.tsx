@@ -43,7 +43,7 @@ describe("informes", () => {
       />,
     );
     expect(
-      screen.getByRole("button", { name: "Analizar con IA" }),
+      screen.getByRole("button", { name: /Analizar con IA/ }),
     ).toBeTruthy();
     expect(screen.getByRole("button", { name: /guardar PDF/ })).toBeTruthy();
     expect(
@@ -70,7 +70,7 @@ describe("informes", () => {
     expect(screen.getByText(briefReport.executiveSummary)).toBeTruthy();
     expect(screen.getByText(/Los resultados cambiaron/)).toBeTruthy();
     expect(
-      screen.getByRole("button", { name: "Actualizar reporte con IA" }),
+      screen.getByRole("button", { name: /Actualizar reporte con IA/ }),
     ).toBeTruthy();
   });
   it("mantiene la visualización si no pudo cargarse el reporte de IA", () => {

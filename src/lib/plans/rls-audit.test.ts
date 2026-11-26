@@ -84,5 +84,15 @@ describe("Seguridad de registro público y migración RLS/RPC", () => {
     expect(sql).toContain("values (coalesce(safe_org_name, display, 'Mi organización'), 'demo')");
     expect(sql).toContain("values (new_org, new.id, 30, 'initial_demo_grant'");
     expect(sql).toContain("when coalesce(org_plan, 'demo') = 'demo' then least(coalesce(s.max_responses, 15), 15)");
+
+    const sql10 = readFileSync(
+      resolve(
+        process.cwd(),
+        "supabase/migrations/20261126000000_demo_max_responses_10.sql",
+      ),
+      "utf8",
+    );
+    expect(sql10).toContain("when coalesce(org_plan, 'demo') = 'demo' then least(coalesce(s.max_responses, 10), 10)");
+    expect(sql10).toContain("when coalesce(org_plan, 'demo') = 'demo' then least(coalesce(b.max_responses, 10), 10)");
   });
 });

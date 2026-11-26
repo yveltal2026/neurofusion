@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
+import { CREDIT_COSTS } from "@/lib/plans/quotas";
 import { analyzeAsset, runIfd, saveRating, suggestRatings, updateAssetMeta, updateVisualContext, type VisualFormState } from "../actions";
 import type { VisualConfig } from "../config";
 import { AnalysisActivity } from "./analysis-activity";
@@ -21,13 +22,18 @@ function State({ state, okText }: { state: VisualFormState; okText?: string }) {
 
 export function AnalyzeAssetForm({ studyId, assetId, hasAnalysis }: { studyId: string; assetId: string; hasAnalysis: boolean }) {
   const [state, action, pending] = useActionState(analyzeAsset, initial);
+  const cost = CREDIT_COSTS.visual_ai.cost;
   return (
     <form action={action} className="space-y-3 print:hidden">
       <input type="hidden" name="studyId" value={studyId} />
       <input type="hidden" name="assetId" value={assetId} />
       <State state={state} />
       <Button type="submit" variant={hasAnalysis ? "secondary" : "primary"} disabled={pending}>
-        {pending ? "Analizando la imagen… (puede tardar un minuto)" : hasAnalysis ? "Volver a analizar con IA" : "Analizar con IA"}
+        {pending
+          ? "Analizando la imagen… (puede tardar un minuto)"
+          : hasAnalysis
+            ? `Volver a analizar con IA · ${cost} créditos`
+            : `Analizar con IA · ${cost} créditos`}
       </Button>
       {pending ? <AnalysisActivity /> : null}
     </form>
@@ -261,7 +267,7 @@ export function SuggestRatingsForm({ studyId, siteKey, disabled }: { studyId: st
       <input type="hidden" name="siteKey" value={siteKey} />
       <State state={state} />
       <Button type="submit" variant="secondary" disabled={pending || disabled}>
-        {pending ? "La IA está revisando las capturas…" : "Pedir sugerencias a la IA"}
+        {pending ? "La IA está revisando las capturas…" : `Pedir sugerencias a la IA · ${CREDIT_COSTS.ai_suggest.cost} créditos`}
       </Button>
     </form>
   );

@@ -8,6 +8,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { CREDIT_COSTS } from "@/lib/plans/quotas";
 import { analyzeAsset } from "../actions";
 
 export interface BatchAsset {
@@ -245,7 +246,9 @@ export function AssetAnalysisBatch({
           >
             {pending
               ? "Analizando lote…"
-              : `Analizar seleccionadas (${selection.length})`}
+              : selection.length > 0
+                ? `Analizar seleccionadas (${selection.length}) · ${selection.length * CREDIT_COSTS.visual_ai.cost} créditos`
+                : "Analizar seleccionadas (0)"}
           </Button>
           {pending ? (
             <Button

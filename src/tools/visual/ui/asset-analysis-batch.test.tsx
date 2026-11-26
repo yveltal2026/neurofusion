@@ -45,7 +45,7 @@ it("analiza sólo las imágenes seleccionadas, una a la vez y con progreso", asy
     .mockResolvedValue({ ok: true });
   render(<AssetAnalysisBatch studyId="study" assets={assets} />);
   click("Sólo sin analizar");
-  click("Analizar seleccionadas (2)");
+  click("Analizar seleccionadas (2) · 10 créditos");
   await waitFor(() => expect(mocks.analyze).toHaveBeenCalledTimes(1));
   expect((mocks.analyze.mock.calls[0][1] as FormData).get("assetId")).toBe(
     "asset-1",
@@ -73,7 +73,7 @@ it("un error no descarta los éxitos y permite seleccionar sólo las fallidas", 
     .mockResolvedValueOnce({ ok: true });
   render(<AssetAnalysisBatch studyId="study" assets={assets} />);
   click("Seleccionar todas");
-  click("Analizar seleccionadas (3)");
+  click("Analizar seleccionadas (3) · 15 créditos");
   await waitFor(() => expect(mocks.refresh).toHaveBeenCalledOnce());
   expect(screen.getByText("El proveedor falló")).toBeTruthy();
   expect(screen.getAllByText("Análisis guardado")).toHaveLength(2);
@@ -99,7 +99,7 @@ it("detiene después de la solicitud activa y permite seleccionar las pendientes
   mocks.analyze.mockReturnValueOnce(request.promise);
   render(<AssetAnalysisBatch studyId="study" assets={assets} />);
   click("Seleccionar todas");
-  click("Analizar seleccionadas (3)");
+  click("Analizar seleccionadas (3) · 15 créditos");
   await waitFor(() => expect(mocks.analyze).toHaveBeenCalledOnce());
   click("Detener después de esta imagen");
   await act(async () => request.resolve({ ok: true }));
@@ -126,7 +126,7 @@ it("detiene el lote al agotar la cuota y no solicita las siguientes imágenes", 
   });
   render(<AssetAnalysisBatch studyId="study" assets={assets} />);
   click("Seleccionar todas");
-  click("Analizar seleccionadas (3)");
+  click("Analizar seleccionadas (3) · 15 créditos");
   await waitFor(() => expect(mocks.refresh).toHaveBeenCalledOnce());
   expect(mocks.analyze).toHaveBeenCalledOnce();
   expect(screen.getByText("Límite por hora")).toBeTruthy();
@@ -139,7 +139,7 @@ it("no continúa enviando solicitudes al salir de la página", async () => {
     <AssetAnalysisBatch studyId="study" assets={assets} />,
   );
   click("Seleccionar todas");
-  click("Analizar seleccionadas (3)");
+  click("Analizar seleccionadas (3) · 15 créditos");
   await waitFor(() => expect(mocks.analyze).toHaveBeenCalledOnce());
   unmount();
   await act(async () => request.resolve({ ok: true }));

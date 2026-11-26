@@ -78,6 +78,7 @@ export async function submitMembershipRequestAction(
     return { error: "No pudimos registrar tu solicitud. Inténtalo de nuevo." };
   }
 
+  revalidatePath("/settings");
   revalidatePath("/membresia");
   return {
     ok: true,
@@ -130,6 +131,7 @@ export async function redeemActivationCodeAction(
     return { error: row?.message ?? "El código no es válido." };
   }
 
+  revalidatePath("/settings");
   revalidatePath("/membresia");
   revalidatePath("/projects");
   revalidatePath("/", "layout");

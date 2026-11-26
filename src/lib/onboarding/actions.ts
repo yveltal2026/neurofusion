@@ -127,6 +127,7 @@ export async function completeTourMissionAction(): Promise<{ ok: boolean }> {
   });
 
   revalidatePath("/projects");
+  revalidatePath("/settings");
   revalidatePath("/membresia");
   revalidatePath("/", "layout");
   return { ok: true };

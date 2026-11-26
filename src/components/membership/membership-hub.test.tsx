@@ -28,7 +28,7 @@ function makeBilling(
     creditBalance: 60,
     audienceSegment,
     declaredOrganization: "Mi Org",
-    limits: { maxProjects: 1, maxStudies: 3, maxResponsesPerStudy: 15 },
+    limits: { maxProjects: 1, maxStudies: 3, maxResponsesPerStudy: 10 },
     usage: { projectsCount: 1, studiesCount: 2 },
   };
 }

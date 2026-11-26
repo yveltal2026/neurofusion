@@ -137,7 +137,7 @@ export function ProjectList({ projects }: { projects: ProjectItem[] }) {
               aria-hidden="true"
               className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded border border-border/80 bg-surface-muted/80 px-1.5 py-0.5 font-sans text-xs font-medium text-muted sm:inline-flex"
             >
-              Ctrl/⌘ K
+              Ctrl + K
             </kbd>
           )}
         </div>

@@ -74,7 +74,7 @@ export const GUIDED_TOUR_STEPS: readonly TourStep[] = [
     badge: "Paso 2 de 4 · Herramientas",
     title: "Elige entre 8 herramientas listas para usar",
     body: "Combina pruebas implícitas (IAT), encuestas estandarizadas, auditoría SEO, análisis visual con IA y eye tracking web o con webcam sin configurar hojas de cálculo.",
-    tip: "Las herramientas con participantes generan una liga mágica anónima lista para compartir (hasta 15 respuestas por estudio en DEMO).",
+    tip: "Las herramientas con participantes generan una liga mágica anónima lista para compartir (hasta 10 respuestas por estudio en DEMO).",
     ctaHref: "/muestra",
     ctaLabel: "Ver calculadora de muestra",
   },
@@ -89,10 +89,10 @@ export const GUIDED_TOUR_STEPS: readonly TourStep[] = [
     id: "membership",
     badge: "Paso 4 de 4 · Membresía",
     title: "Crece tu cuenta según tu perfil",
-    body: "En el espacio de Membresía verás tu consumo en tiempo real, tu historial de créditos y opciones pensadas para tu perfil (licencias académicas o planes Pro/Agencia).",
+    body: "En Ajustes → Membresía verás tu consumo en tiempo real, tu historial de créditos y opciones pensadas para tu perfil (licencias académicas o planes Pro/Agencia).",
     tip: "También puedes canjear códigos de activación o solicitar ampliación directamente desde ahí.",
-    ctaHref: "/membresia",
-    ctaLabel: "Ir a Membresía",
+    ctaHref: "/settings#membresia",
+    ctaLabel: "Ir a Membresía en Ajustes",
   },
 ] as const;
 

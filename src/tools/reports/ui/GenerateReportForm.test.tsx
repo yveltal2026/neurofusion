@@ -20,7 +20,7 @@ describe("botón de análisis", () => {
     expect(
       (
         screen.getByRole("button", {
-          name: "Analizar con IA",
+          name: /Analizar con IA/,
         }) as HTMLButtonElement
       ).disabled,
     ).toBe(true);
@@ -38,7 +38,7 @@ describe("botón de análisis", () => {
     render(
       <GenerateReportForm studyId="study" ready reason="" hasReport={false} />,
     );
-    await user.click(screen.getByRole("button", { name: "Analizar con IA" }));
+    await user.click(screen.getByRole("button", { name: /Analizar con IA/ }));
     expect(
       (
         screen.getByRole("button", {
@@ -55,7 +55,7 @@ describe("botón de análisis", () => {
     expect(
       (
         screen.getByRole("button", {
-          name: "Analizar con IA",
+          name: /Analizar con IA/,
         }) as HTMLButtonElement
       ).disabled,
     ).toBe(false);

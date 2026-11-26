@@ -11,13 +11,13 @@ import {
 } from "./quotas";
 
 describe("plans/quotas", () => {
-  it("arranca DEMO con 30 créditos y tope de 1 proyecto, 3 estudios y 15 respuestas", () => {
+  it("arranca DEMO con 30 créditos y tope de 1 proyecto, 3 estudios y 10 respuestas", () => {
     const demo = getPlanDefinition("demo");
     expect(DEMO_INITIAL_CREDITS).toBe(30);
     expect(ONBOARDING_TOTAL_BONUS_CREDITS).toBe(30);
     expect(demo.limits.maxProjects).toBe(1);
     expect(demo.limits.maxStudies).toBe(3);
-    expect(demo.limits.maxResponsesPerStudy).toBe(15);
+    expect(demo.limits.maxResponsesPerStudy).toBe(10);
   });
 
   it("evalúa topes estructurales correctamente", () => {

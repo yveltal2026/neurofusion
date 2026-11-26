@@ -13,8 +13,8 @@ export function PlanCreditBadge({
   const lowCredits = credits <= 5;
   return (
     <Link
-      href="/membresia"
-      title="Ver plan, límites y créditos"
+      href="/settings#membresia"
+      title="Ver plan, límites y créditos en Ajustes"
       className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold transition ${
         lowCredits
           ? "border-amber-500/50 bg-amber-500/10 text-amber-800 hover:bg-amber-500/20 dark:text-amber-300"

@@ -6,6 +6,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field, Textarea } from "@/components/ui/field";
+import { CREDIT_COSTS } from "@/lib/plans/quotas";
 import { suggestIatDesign } from "./ai-actions";
 import { MAX_BRIEF_CHARS, MIN_BRIEF_CHARS, type ConfigPatch } from "./ai-suggest";
 import { RadioCard, StepShell } from "./ui";
@@ -97,7 +98,7 @@ export function StartGate({
         </Link>
         {mode === "ai" ? (
           <Button type="button" onClick={suggest} disabled={pending || briefLength < MIN_BRIEF_CHARS}>
-            {pending ? "Generando propuesta…" : "Sugerir diseño con IA"}
+            {pending ? "Generando propuesta…" : `Sugerir diseño con IA · ${CREDIT_COSTS.ai_suggest.cost} créditos`}
           </Button>
         ) : (
           <Button type="button" onClick={onManual}>

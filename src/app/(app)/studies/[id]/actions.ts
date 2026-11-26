@@ -114,7 +114,7 @@ export async function duplicateStudy(formData: FormData) {
 
   const { supabase, orgId } = await requireUser();
   const quota = await assertCanCreateStudy(supabase, orgId);
-  if (!quota.ok) redirect(`/membresia?limit=studies`);
+  if (!quota.ok) redirect(`/settings?limit=studies#membresia`);
 
   const { data: source } = await supabase
     .from("studies")

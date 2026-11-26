@@ -114,7 +114,7 @@ export async function assertCanCreateProject(
   if (!canCreateProjectUnderLimits(def.limits, count ?? 0)) {
     return {
       ok: false,
-      error: `Tu plan ${def.name} permite hasta ${def.limits.maxProjects} proyecto. Solicita ampliar tu membresía en /membresia para crear más proyectos.`,
+      error: `Tu plan ${def.name} permite hasta ${def.limits.maxProjects} proyecto. Solicita ampliar tu membresía en Ajustes → Membresía para crear más proyectos.`,
     };
   }
   return { ok: true };
@@ -158,7 +158,7 @@ export async function assertCanCreateStudy(
   if (!canCreateStudyUnderLimits(def.limits, studiesCount)) {
     return {
       ok: false,
-      error: `Tu plan ${def.name} permite hasta ${def.limits.maxStudies} estudios. Amplía tu membresía en /membresia para crear más estudios.`,
+      error: `Tu plan ${def.name} permite hasta ${def.limits.maxStudies} estudios. Amplía tu membresía en Ajustes → Membresía para crear más estudios.`,
     };
   }
   return { ok: true };
@@ -217,7 +217,7 @@ export async function reserveCreditsForAction(opts: {
       ok: false,
       balance,
       cost: def.cost,
-      error: `Necesitas ${def.cost} créditos para «${def.label}» (tienes ${balance}). Completa tu onboarding o amplía tu plan en /membresia.`,
+      error: `Necesitas ${def.cost} créditos para «${def.label}» (tienes ${balance}). Completa tu onboarding o amplía tu plan en Ajustes → Membresía.`,
     };
   }
 

@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { CREDIT_COSTS } from "@/lib/plans/quotas";
 import { generateStudyReport, type ReportActionState } from "../actions";
 
 const initial: ReportActionState = {};
@@ -18,6 +19,7 @@ export function GenerateReportForm({
   hasReport: boolean;
 }) {
   const [state, action, pending] = useActionState(generateStudyReport, initial);
+  const cost = CREDIT_COSTS.ai_analysis.cost;
   return (
     <form
       action={action}
@@ -36,8 +38,8 @@ export function GenerateReportForm({
         {pending
           ? "Elaborando reporte…"
           : hasReport
-            ? "Actualizar reporte con IA"
-            : "Analizar con IA"}
+            ? `Actualizar reporte con IA · ${cost} créditos`
+            : `Analizar con IA · ${cost} créditos`}
       </Button>
       {pending ? (
         <p role="status" className="text-sm text-muted">

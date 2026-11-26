@@ -232,7 +232,7 @@ describe("Wizard IAT", () => {
       suggestIatDesign.mockResolvedValue({ ok: true, patch: aiPatch, notes: "Dimensiones elegidas por relevancia." });
       const { user, next } = setup();
       await user.click(screen.getByRole("radio", { name: /asistido por ia/i }));
-      const button = screen.getByRole("button", { name: "Sugerir diseño con IA" }) as HTMLButtonElement;
+      const button = screen.getByRole("button", { name: /Sugerir diseño con IA/ }) as HTMLButtonElement;
       expect(button.disabled).toBe(true); // descripción demasiado corta
       await user.type(screen.getByLabelText("¿Qué quieres analizar y en qué contexto?"), "Percepción de Starbucks vs Punta del Cielo entre universitarios");
       await user.click(button);
@@ -255,7 +255,7 @@ describe("Wizard IAT", () => {
       const { user, start, alerts } = setup();
       await user.click(screen.getByRole("radio", { name: /asistido por ia/i }));
       await user.type(screen.getByLabelText("¿Qué quieres analizar y en qué contexto?"), "Quiero analizar bancos digitales en México");
-      await user.click(screen.getByRole("button", { name: "Sugerir diseño con IA" }));
+      await user.click(screen.getByRole("button", { name: /Sugerir diseño con IA/ }));
       expect(await screen.findByText("La API key de Anthropic no es válida.")).toBeTruthy();
       expect(alerts()).toHaveLength(1);
       await user.click(screen.getByRole("radio", { name: /capturar todo manualmente/i }));

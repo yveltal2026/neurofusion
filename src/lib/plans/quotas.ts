@@ -74,7 +74,7 @@ export const PLAN_DEFINITIONS: Record<PlanTier, PlanDefinition> = {
     limits: {
       maxProjects: 1,
       maxStudies: 3,
-      maxResponsesPerStudy: 15,
+      maxResponsesPerStudy: 10,
     },
   },
   academic: {

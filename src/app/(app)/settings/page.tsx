@@ -1,19 +1,33 @@
+import { MembershipHub } from "@/components/membership/membership-hub";
 import { SettingsAppearancePanel, SettingsPasswordForm } from "@/components/settings-panels";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { signOut } from "@/lib/auth/actions";
 import { requireUser } from "@/lib/auth/session";
+import {
+  getOrgBillingSummary,
+  loadRecentLedgerAndRequests,
+} from "@/lib/plans/server";
 import pkg from "../../../../package.json";
 
 export const metadata = { title: "Ajustes" };
 
-export default async function SettingsPage() {
-  const { supabase, user } = await requireUser();
-  const [projectsRes, studiesRes, analysesRes] = await Promise.all([
+export default async function SettingsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ limit?: string }>;
+}) {
+  const [{ supabase, user, orgId }, params] = await Promise.all([
+    requireUser(),
+    searchParams,
+  ]);
+  const [projectsRes, studiesRes, analysesRes, billing, history] = await Promise.all([
     supabase.from("projects").select("id", { count: "exact", head: true }),
     supabase.from("studies").select("id", { count: "exact", head: true }),
     supabase.from("analyses").select("id", { count: "exact", head: true }),
+    getOrgBillingSummary(supabase, orgId, user.id),
+    loadRecentLedgerAndRequests(supabase, orgId),
   ]);
 
   const projectCount = projectsRes.count ?? 0;
@@ -30,7 +44,7 @@ export default async function SettingsPage() {
         <Breadcrumbs items={[{ label: "Proyectos", href: "/projects" }, { label: "Ajustes" }]} />
         <h1 className="page-title">Ajustes</h1>
         <p className="text-sm text-muted">
-          Administra tu cuenta, seguridad, apariencia y detalles de la plataforma.
+          Administra tu cuenta, membresía y créditos, seguridad, apariencia y detalles de la plataforma.
         </p>
       </div>
 
@@ -102,6 +116,21 @@ export default async function SettingsPage() {
           </dl>
         </section>
       </div>
+
+      <section
+        id="membresia"
+        aria-label="Plan, créditos y membresía"
+        className="scroll-mt-8 rounded-panel border border-border bg-surface p-5 sm:p-6"
+      >
+        <MembershipHub
+          billing={billing}
+          userEmail={user.email ?? ""}
+          ledger={history.ledger}
+          requests={history.requests}
+          limitBanner={params.limit}
+          embedded
+        />
+      </section>
 
       <section
         aria-labelledby="settings-appearance"
