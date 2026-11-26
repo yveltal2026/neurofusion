@@ -76,4 +76,4 @@ Pendiente de generar commits/PR. Al portar a ediciones universitarias, verificar
 
 ## Historial de la ficha
 
-- 2026-11-26: creación, implementación local, validación y merge en `main` (`6cef71c`); ajuste posterior en `src/app/(app)/settings/page.tsx` para usar todo el ancho disponible del espacio de trabajo (retiro de `max-w-4xl`).
+- 2026-11-26: creación, implementación local, validación y merge en `main` (`6cef71c`); ajuste en `src/app/(app)/settings/page.tsx` para usar todo el ancho disponible (`08b2ab8`); corrección de superposición de tabs en pantalla completa mediante `createPortal` en `src/tools/visual/ui/attention-viewer.tsx` (para `visual` y `web_visual`) y ajuste de columnas/tipografía en el selector de tema de `src/components/workspace-appearance.tsx`.

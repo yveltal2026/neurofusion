@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { saveAois } from "../actions";
@@ -683,30 +684,31 @@ export function AttentionViewer({
         </p>
       ) : null}
 
-      {fullscreen ? (
-        <div
-          ref={dialogRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Visor a pantalla completa"
-          onKeyDown={(e) => {
-            if (e.key !== "Tab" || !dialogRef.current) return;
-            const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
-              'button:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
-            );
-            if (!focusables.length) return;
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-              e.preventDefault();
-              last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-              e.preventDefault();
-              first.focus();
-            }
-          }}
-          className="fixed inset-0 z-50 flex flex-col bg-deep/95 p-4 sm:p-6"
-        >
+      {fullscreen && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Visor a pantalla completa"
+              onKeyDown={(e) => {
+                if (e.key !== "Tab" || !dialogRef.current) return;
+                const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+                  'button:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+                );
+                if (!focusables.length) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                  e.preventDefault();
+                  last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                  e.preventDefault();
+                  first.focus();
+                }
+              }}
+              className="fixed inset-0 z-[100] flex flex-col bg-deep/95 p-4 sm:p-6"
+            >
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 text-white">
             <div className="flex flex-wrap items-center gap-2">
               {MODES.map((m) => (
@@ -847,8 +849,10 @@ export function AttentionViewer({
               </div>
             ) : null}
           </div>
-        </div>
-      ) : null}
+        </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

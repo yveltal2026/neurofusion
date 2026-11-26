@@ -327,7 +327,7 @@ export function WorkspaceFrame({ studyNav, children }: {
             <div
               role="group"
               aria-label="Tema de apariencia"
-              className="grid grid-cols-3 gap-0.5 rounded-full border border-border/70 bg-surface-muted/80 p-0.5"
+              className="grid grid-cols-[1fr_1.3fr_1.15fr] gap-0.5 rounded-full border border-border/70 bg-surface-muted/80 p-0.5"
             >
               {WORKSPACE_THEME_OPTIONS.map((option) => {
                 const active = theme === option.value;
@@ -337,7 +337,7 @@ export function WorkspaceFrame({ studyNav, children }: {
                     type="button"
                     aria-pressed={active}
                     onClick={() => selectTheme(option.value)}
-                    className={`min-h-10 rounded-full px-2 text-xs font-semibold transition-[background-color,color,transform] duration-[var(--duracion-micro)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-1 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 ${
+                    className={`min-h-10 min-w-0 rounded-full px-1 text-[11px] font-semibold whitespace-nowrap transition-[background-color,color,transform] duration-[var(--duracion-micro)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-1 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 ${
                       active
                         ? "bg-surface text-heading shadow-xs"
                         : "text-muted hover:text-heading"
