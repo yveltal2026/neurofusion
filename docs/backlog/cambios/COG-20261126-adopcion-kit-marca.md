@@ -1,8 +1,8 @@
 # COG-20261126-adopcion-kit-marca · Adopción integral del kit de marca Aesteros (Manual v2.7)
 
-- **Estado**: Implementado y validado localmente en rama `feat/branding-aesteros-kit` (PR/integración a `main` y despliegue pendientes)
+- **Estado**: Integrado en `main` desde `feat/branding-aesteros-kit` (commit base `acace9b`; despliegue a producción pendiente de verificar)
 - **Alcance**: Marca visual, tokens CSS, iconografía e ilustraciones oficiales, visualización científica por tipo de evidencia, movimiento y sistema opcional de sonido UI
-- **Rama / Commit**: `feat/branding-aesteros-kit` (pendiente de integrar a `main` / PR)
+- **Rama / Commit**: `feat/branding-aesteros-kit` (`acace9b`) → `main`
 
 ## Problema
 
