@@ -126,4 +126,39 @@ describe("web-eyetracking engine", () => {
     expect(agg.heatmapsByStep.S1).toHaveLength(1);
     expect(agg.heatmapsByStep.S1[0].weight).toBe(1);
   });
+
+  it("genera cuadrículas de 5 y 9 puntos y ajusta calibración afín de 5 puntos", async () => {
+    const { webCalibrationGrid, webValidationTargets, webCalibrationValidationSchema } =
+      await import("./calibration");
+    const { fitCalibration, applyCalibration } = await import("@/lab/eyetracking/calibration");
+
+    const grid5 = webCalibrationGrid(5, 1000, 800);
+    const grid9 = webCalibrationGrid(9, 1000, 800);
+    expect(grid5).toHaveLength(5);
+    expect(grid9).toHaveLength(9);
+    expect(webValidationTargets(5, 1000, 800)).toHaveLength(4);
+    expect(webValidationTargets(9, 1000, 800)).toHaveLength(8);
+
+    const pairs = grid5.map((pt) => ({
+      target: { x: pt.x / 1000, y: pt.y / 800 },
+      gaze: { x: 0.2 + (pt.x / 1000) * 0.6, y: 0.15 + (pt.y / 800) * 0.7 },
+    }));
+    const fit = fitCalibration(pairs, 5);
+    const mapped = applyCalibration(fit, { x: 0.5, y: 0.5 });
+    expect(mapped.x).toBeCloseTo(0.5, 2);
+    expect(mapped.y).toBeCloseTo(0.5, 2);
+
+    const parsed = webCalibrationValidationSchema.safeParse({
+      passed: true,
+      measurementStatus: "validated",
+      points: 5,
+      medianErrorDeg: 2.4,
+      coverage: 1,
+      fps: 20,
+      validRatio: 0.95,
+      reasons: [],
+      engineId: "webeyetrack@0.0.2",
+    });
+    expect(parsed.success).toBe(true);
+  });
 });

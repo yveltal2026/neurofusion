@@ -61,7 +61,7 @@ export async function regenerateLink(formData: FormData) {
   if (!study) return;
   const eye = study.tool_type === "visual" && typeof study.config === "object" && study.config !== null
     && "mode" in study.config && study.config.mode === "pieces" && "eyeTracking" in study.config && Boolean(study.config.eyeTracking);
-  if (!["iat", "survey", "iat_variant"].includes(study.tool_type) && !eye) return;
+  if (!["iat", "survey", "iat_variant", "web_eyetracking"].includes(study.tool_type) && !eye) return;
   await supabase.from("studies").update({ access_token: generateMagicToken() }).eq("id", id.data);
   revalidatePath(`/studies/${id.data}`);
 }

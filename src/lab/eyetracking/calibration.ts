@@ -72,8 +72,8 @@ export function refinementGrid(width: number, height: number): Point[] {
 }
 
 /** Ajuste afín regularizado, usando todas las fijaciones y sin reentrenar el modelo base. */
-export function fitCalibration(pairs: CalibrationPair[]): CalibrationFit {
-  if (pairs.length < 9) throw new Error("Faltan puntos de calibración.");
+export function fitCalibration(pairs: CalibrationPair[], minPoints = 9): CalibrationFit {
+  if (pairs.length < minPoints) throw new Error("Faltan puntos de calibración.");
   const weights = pairs.map(fixationWeight);
   if (weights.some((w) => w === 0)) throw new Error("Repite las fijaciones saturadas antes de calibrar.");
   const total = weights.reduce((a, b) => a + b, 0);
@@ -168,7 +168,7 @@ export function assessFixation(frames: GazeFrame[], from: number, to: number, vi
   const window = frames.filter((f) => f.t >= from && f.t <= to);
   const valid = window.filter((f) => f.x !== null && f.y !== null && Number.isFinite(f.x) && Number.isFinite(f.y));
   if (valid.length < 10 || !window.length || valid.length / window.length < 0.8
-    || valid.at(-1)!.t - valid[0].t < 500 || to - valid.at(-1)!.t > 200) return { ok: false, reason: "unstable" };
+    || valid.at(-1)!.t - valid[0].t < 500 || to - valid.at(-1)!.t > 350) return { ok: false, reason: "unstable" };
   const points = valid.map((f) => ({ x: f.x! / viewport.width, y: f.y! / viewport.height }));
   const saturation = {
     x: points.filter((p) => p.x <= 0.000001 || p.x >= 0.999999).length / points.length,
@@ -186,7 +186,7 @@ export function assessFixation(frames: GazeFrame[], from: number, to: number, vi
     x: Math.abs(average(points.slice(0, third), "x") - average(points.slice(-third), "x")),
     y: Math.abs(average(points.slice(0, third), "y") - average(points.slice(-third), "y")),
   };
-  if (dispersion.x > 0.04 || dispersion.y > 0.04 || drift.x > 0.025 || drift.y > 0.025) return { ok: false, reason: "unstable" };
+  if (dispersion.x > 0.085 || dispersion.y > 0.085 || drift.x > 0.06 || drift.y > 0.06) return { ok: false, reason: "unstable" };
   return { ok: true, gaze, quality: { samples: valid.length, durationMs: Math.round(valid.at(-1)!.t - valid[0].t), validRatio: valid.length / window.length, dispersion, drift, saturation } };
 }
 

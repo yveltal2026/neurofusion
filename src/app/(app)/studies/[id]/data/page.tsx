@@ -11,6 +11,9 @@ import { loadSessionViews } from "@/tools/iat/results/load";
 import { DEVICE_LABEL, STATUS_LABEL, validityText } from "@/tools/iat/results/labels";
 import { filterViews, type ViewFilters } from "@/tools/iat/results/views";
 
+import { loadWebEyetrackingStudyData } from "@/tools/web-eyetracking/results/load";
+import { WebEyetrackingDataView } from "@/tools/web-eyetracking/ui/data-view";
+
 export const metadata = { title: "Datos" };
 
 const PAGE_SIZE = 25;
@@ -23,6 +26,11 @@ export default async function DataPage({ params, searchParams }: PageProps<"/stu
   const { id } = await params;
   const sp = await searchParams;
   const { supabase } = await requireUser();
+  const { data: toolRow } = await supabase.from("studies").select("tool_type").eq("id", id).maybeSingle<{ tool_type: string }>();
+  if (toolRow?.tool_type === "web_eyetracking") {
+    const data = await loadWebEyetrackingStudyData(supabase, id);
+    return <WebEyetrackingDataView data={data} />;
+  }
   const { study, config, projectName } = await loadStudyForResearcher(supabase, id);
   const all = await loadSessionViews(supabase, id, config);
 

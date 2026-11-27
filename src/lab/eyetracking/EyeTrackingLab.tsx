@@ -210,6 +210,7 @@ export function EyeTrackingLab({ study }: { study?: EyeStudyMode }) {
   const calibClicksRef = useRef(0);
   const calibDurationRef = useRef(0);
   const lastClickRef = useRef(0);
+  const dotShownAtRef = useRef(0);
   const runIdRef = useRef(0);
 
   const recoverStudy = useCallback((message: string, invalidateFit = false) => {
@@ -449,6 +450,7 @@ export function EyeTrackingLab({ study }: { study?: EyeStudyMode }) {
   // Cada punto se activa después de dar tiempo a llevar la mirada hasta él.
   useEffect(() => {
     if (stage !== "calibration") return;
+    dotShownAtRef.current = performance.now();
     const id = setTimeout(() => setArmedIndex(calibIndex), CALIB_ACTIVATE_MS);
     return () => clearTimeout(id);
   }, [stage, calibIndex, calibPoints]);
@@ -458,7 +460,7 @@ export function EyeTrackingLab({ study }: { study?: EyeStudyMode }) {
   async function onCalibrationDot() {
     setError(null);
     const now = performance.now();
-    if (now - lastClickRef.current < 1000) return;
+    if (now - lastClickRef.current < 900) return;
     lastClickRef.current = now;
     calibrationAttemptsRef.current++;
     setArmedIndex(-1);
@@ -469,12 +471,21 @@ export function EyeTrackingLab({ study }: { study?: EyeStudyMode }) {
     // Conserva el mínimo de muestras y la estabilidad; amplía el tiempo en equipos lentos.
     const recentFrom = Math.max(now - 2000, rawFramesRef.current[0]?.t ?? now - 2000);
     const captureMs = fixationWindowMs(frameStats(rawFramesRef.current, recentFrom, now).fps);
-    await sleep(Math.max(1000, captureMs + 200));
+    await sleep(Math.max(950, Math.min(captureMs + 150, 1050)));
     while (performance.now() - now <= 3200) {
       if (runId !== runIdRef.current) return;
       const end = performance.now();
-      fixation = assessFixation(rawFramesRef.current, Math.max(now + 200, end - captureMs), end, viewport);
+      fixation = assessFixation(rawFramesRef.current, Math.max(now + 150, end - captureMs), end, viewport);
       if (fixation.ok || fixation.reason === "saturated") break;
+      const preFrom = Math.max(dotShownAtRef.current + 300, now - captureMs);
+      const preTo = Math.min(end, now + 250);
+      if (preTo - preFrom >= 500) {
+        const preFix = assessFixation(rawFramesRef.current, preFrom, preTo, viewport);
+        if (preFix.ok || preFix.reason === "saturated") {
+          fixation = preFix;
+          break;
+        }
+      }
       await sleep(200);
     }
     if (runId !== runIdRef.current) return;
@@ -488,7 +499,7 @@ export function EyeTrackingLab({ study }: { study?: EyeStudyMode }) {
       if (fixation.reason === "saturated") {
         const point = calibPoints[calibIndex];
         const moved = moveSaturatedTarget({ x: point.x / viewport.width, y: point.y / viewport.height }, fixation.saturation!);
-        if (moved && relocatedPointsRef.current.filter((i) => i === calibIndex).length < 2) {
+        if (moved && relocatedPointsRef.current.filter((i) => i === calibIndex).length < 3) {
           relocatedPointsRef.current.push(calibIndex);
           setCalibPoints((points) => points.map((p, i) => i === calibIndex ? { x: moved.x * viewport.width, y: moved.y * viewport.height } : p));
           setError("La estimación alcanzó el borde. Movimos este punto hacia el centro; míralo y vuelve a pulsarlo.");

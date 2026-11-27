@@ -1,7 +1,11 @@
 import { notFound } from "next/navigation";
+import { regenerateLink } from "@/app/(app)/studies/[id]/actions";
+import { Icon } from "@/components/brand/icon";
 import { CopyLink } from "@/components/copy-link";
 import { StudyHeader } from "@/components/study-header";
+import { StudySettingsForm } from "@/components/study-settings-form";
 import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import { Block, Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { EvidenceBadge } from "@/components/ui/evidence-badge";
@@ -71,8 +75,8 @@ export async function WebEyetrackingOverview({
         projectName={projectName}
         subtitle={
           config.mode === "live_snippet"
-            ? "Sitio en vivo (snippet en <head>)"
-            : "Sin código (capturas web con scroll)"
+            ? `Sitio en vivo · Calibración ${config.calibration.points} puntos`
+            : `Sin código · Calibración ${config.calibration.points} puntos`
         }
       />
 
@@ -89,9 +93,40 @@ export async function WebEyetrackingOverview({
       <Card className="space-y-4">
         <SectionTitle icon="link">Liga para participantes</SectionTitle>
         <CopyLink url={link} />
-        <p className="text-xs text-muted">
-          URL objetivo: <span className="font-medium text-heading">{config.targetUrl}</span>
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={`${link}?preview=1`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-heading underline underline-offset-4"
+          >
+            <Icon name="eye" className="size-5" />
+            Abrir vista previa (no guarda datos)
+          </a>
+          <span className="text-xs text-muted">
+            URL objetivo: <span className="font-medium text-heading">{config.targetUrl}</span>
+          </span>
+        </div>
+        <details className="border-t border-border pt-3">
+          <summary className="min-h-11 cursor-pointer text-sm font-semibold">
+            Ajustes de participación
+          </summary>
+          <div className="space-y-3 pt-2">
+            <StudySettingsForm
+              id={study.id}
+              status={study.status}
+              maxResponses={study.max_responses}
+              closesAt={study.closes_at}
+              duplicatePolicy={study.duplicate_policy}
+            />
+            <form action={regenerateLink}>
+              <input type="hidden" name="id" value={study.id} />
+              <Button type="submit" variant="secondary" size="sm">
+                Regenerar liga (invalida la actual)
+              </Button>
+            </form>
+          </div>
+        </details>
       </Card>
 
       {config.mode === "live_snippet" ? (

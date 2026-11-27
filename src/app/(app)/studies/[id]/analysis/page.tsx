@@ -18,6 +18,9 @@ import { STRENGTH_LABEL } from "@/tools/iat/results/labels";
 import { loadSessionViews } from "@/tools/iat/results/load";
 import { toStatsSessions } from "@/tools/iat/results/views";
 
+import { loadWebEyetrackingStudyData } from "@/tools/web-eyetracking/results/load";
+import { WebEyetrackingAnalysisView } from "@/tools/web-eyetracking/ui/analysis-view";
+
 export const metadata = { title: "Análisis" };
 
 // El análisis con IA puede tardar; las acciones de servidor heredan este límite.
@@ -127,6 +130,11 @@ export default async function AnalysisPage({ params, searchParams }: PageProps<"
   const sp = await searchParams;
   const includeInvalid = sp.invalid === "1";
   const { supabase } = await requireUser();
+  const { data: toolRow } = await supabase.from("studies").select("tool_type").eq("id", id).maybeSingle<{ tool_type: string }>();
+  if (toolRow?.tool_type === "web_eyetracking") {
+    const data = await loadWebEyetrackingStudyData(supabase, id);
+    return <WebEyetrackingAnalysisView data={data} includeInvalid={includeInvalid} />;
+  }
   const { study, config, projectName } = await loadStudyForResearcher(supabase, id);
 
   const views = await loadSessionViews(supabase, id, config);

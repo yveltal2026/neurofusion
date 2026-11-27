@@ -6,6 +6,7 @@ Registro versionado de cambios y de su adopción entre ediciones universitarias.
 
 | ID | Cambio | Estado del trabajo en origen | Alcance |
 | --- | --- | --- | --- |
+| [COG-20261126-calibracion-y-tabs-web](cambios/COG-20261126-calibracion-y-tabs-web.md) | Calibración webcam en Eyetracking Web (5/9 puntos) y pestañas/vistas reales de Datos y Análisis para estudios web | Integrado en `main` | Compartido |
 | [COG-20261126-adopcion-kit-marca](cambios/COG-20261126-adopcion-kit-marca.md) | Adopción integral del kit de marca Aesteros (activos, tokens `--aesteros-*`, nombres de módulos, escalas, evidencia en gráficas, cargador dos puntos y sonido UI opcional) | Integrado en `main` desde `feat/branding-aesteros-kit` (`acace9b`); despliegue pendiente | Plataforma principal (requiere adaptación visual sin sobrescribir identidad universitaria) |
 | [COG-20261126-reenvio-confirmacion-registro](cambios/COG-20261126-reenvio-confirmacion-registro.md) | Detección de correo ya registrado (`identities: []`), reenvío de confirmación, ruta `/auth/confirm` anti-escáner y manejo de `#error_code=otp_expired` | Integrado en `main` | Plataforma principal (requiere adaptación en universidades) |
 | [COG-20261126-mejoras-demo-ux](cambios/COG-20261126-mejoras-demo-ux.md) | Costos de créditos en botones IA, tope de 10 participantes en DEMO, retiro de Journey en Análisis visual, Membresía en Ajustes y `Ctrl + K` | Integrado en `main`; migración confirmada por propietario en Supabase; producción pendiente de verificar | Plataforma principal (UI compartible) |

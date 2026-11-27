@@ -113,6 +113,16 @@ describe("ventanas de fijación", () => {
     expect(stableFixation(frames.map((f) => ({ ...f, x: f.t / 2 })), 0, 800, viewport)).toBeNull();
     expect(stableFixation(frames.map((f, i) => ({ ...f, y: i % 2 ? 100 : 400 })), 0, 800, viewport)).toBeNull();
   });
+
+  it("acepta ruido normal de sensor WebEyeTrack (~5 %) y latencia de inferencia (~280 ms)", () => {
+    const jittery = frames.map((f, i) => ({
+      ...f,
+      x: 500 + ((i % 5) - 2) * 25, // ±50 px en 1000 px = ±5 %
+      y: 300 + ((i % 3) - 1) * 18, // ±18 px en 600 px = ±3 %
+    }));
+    const res = assessFixation(jittery, 0, 1080, viewport);
+    expect(res.ok).toBe(true);
+  });
 });
 
 describe("pantalla en pulgadas", () => {

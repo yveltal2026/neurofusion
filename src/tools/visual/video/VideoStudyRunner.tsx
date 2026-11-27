@@ -15,6 +15,7 @@ import {
   applyCalibration,
   assessFixation,
   finalizeCalibration,
+  moveSaturatedTarget,
   refinementGrid,
   fixationWindowMs,
   type CalibrationFit,
@@ -68,6 +69,7 @@ type Stage =
   | "loading"
   | "calibration"
   | "validation"
+  | "calib-failed"
   | "drift"
   | "drift-retry"
   | "stimulus"
@@ -77,10 +79,13 @@ type Stage =
 const CALIB_SETTLE_MS = 1000;
 const VAL_MEASURE_MS = 1400;
 const DRIFT_MEASURE_MS = 1000;
+const MAX_VIDEO_FRAMES = 4000;
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 function guessDevice(): DeviceType {
-  if (typeof window === "undefined") return "laptop";
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return "laptop";
+  }
   const coarse = window.matchMedia("(pointer: coarse)").matches;
   if (!coarse) return "laptop";
   return Math.min(window.screen.width, window.screen.height) < 600
@@ -146,6 +151,8 @@ export function VideoStudyRunner({
   const sessionIdRef = useRef<string | null>(null);
   const runIdRef = useRef(0);
   const faceRecoveryAttemptRef = useRef(0);
+  const dotShownAtRef = useRef(0);
+  const relocatedPointsRef = useRef<number[]>([]);
 
   const latestReadingRef = useRef<LiveVideoReading | null>(null);
 
@@ -167,6 +174,19 @@ export function VideoStudyRunner({
   }, []);
 
   useEffect(() => cleanup, [cleanup]);
+
+  // Evita que los clics de calibración disparen la adaptación incremental global de WebEyeTrackProxy.
+  useEffect(() => {
+    const block = (e: MouseEvent) => e.stopPropagation();
+    document.addEventListener("click", block);
+    return () => document.removeEventListener("click", block);
+  }, []);
+
+  useEffect(() => {
+    if (stage === "calibration") {
+      dotShownAtRef.current = performance.now();
+    }
+  }, [stage, calibIndex, calibPoints]);
 
   // Muestreo de blendshapes faciales a ~10 Hz durante el estímulo de video
   useEffect(() => {
@@ -362,7 +382,10 @@ export function VideoStudyRunner({
       await engine.start(
         vid,
         (frame) => {
-          rawFramesRef.current = [...rawFramesRef.current.slice(-4000), frame];
+          rawFramesRef.current.push(frame);
+          if (rawFramesRef.current.length > MAX_VIDEO_FRAMES) {
+            rawFramesRef.current.splice(0, MAX_VIDEO_FRAMES / 2);
+          }
           const fit = calibrationFitRef.current;
           const mapped =
             fit && frame.x !== null && frame.y !== null
@@ -378,10 +401,10 @@ export function VideoStudyRunner({
                 })()
               : { x: frame.x, y: frame.y };
           const calFrame: GazeFrame = { ...frame, x: mapped.x, y: mapped.y };
-          calibratedFramesRef.current = [
-            ...calibratedFramesRef.current.slice(-4000),
-            calFrame,
-          ];
+          calibratedFramesRef.current.push(calFrame);
+          if (calibratedFramesRef.current.length > MAX_VIDEO_FRAMES) {
+            calibratedFramesRef.current.splice(0, MAX_VIDEO_FRAMES / 2);
+          }
           latestReadingRef.current = {
             x: mapped.x,
             y: mapped.y,
@@ -420,6 +443,7 @@ export function VideoStudyRunner({
       if (light !== "good") throw new Error(LIGHTING_MESSAGES[light]);
 
       calibrationPairsRef.current = [];
+      relocatedPointsRef.current = [];
       calibrationFitRef.current = null;
       initialDriftRef.current = null;
       pendingObservationRef.current = null;
@@ -550,18 +574,20 @@ export function VideoStudyRunner({
     const driftCheck = await runDriftCheck(0, run);
     if (!driftCheck || run !== runIdRef.current) return;
 
-    const validationPassed =
-      verdict(summary, stream.fps, device).pass && stream.validRatio >= 0.8;
+    const validationVerdict = verdict(summary, stream.fps, device);
+    const validationPassed = validationVerdict.pass && stream.validRatio >= 0.8;
 
     if (!validationPassed || !driftCheck.passed) {
-      cleanup();
-      const reasons = driftCheck.passed
-        ? ["La validación de precisión no alcanzó el umbral requerido."]
-        : driftFailures(driftCheck, device);
+      calibrationFitRef.current = null;
+      const reasons = !driftCheck.passed
+        ? driftFailures(driftCheck, device)
+        : validationVerdict.reasons.length
+          ? validationVerdict.reasons
+          : ["La validación de precisión no alcanzó el umbral requerido."];
       setError(
         `${reasons.join(" ")} Ajusta tu posición/iluminación y vuelve a calibrar.`,
       );
-      setStage("setup");
+      setStage("calib-failed");
       return;
     }
 
@@ -621,6 +647,23 @@ export function VideoStudyRunner({
     setStage("stimulus");
   }, [cleanup, device, measureGeometry, preview, runDriftCheck, token]);
 
+  function restartCalibrationWithCamera() {
+    setError(null);
+    calibrationPairsRef.current = [];
+    relocatedPointsRef.current = [];
+    calibrationFitRef.current = null;
+    geometryRef.current = {
+      width: window.innerWidth,
+      height: window.innerHeight,
+    };
+    setCalibPoints([
+      ...calibrationGrid(window.innerWidth, window.innerHeight),
+      ...refinementGrid(window.innerWidth, window.innerHeight),
+    ]);
+    setCalibIndex(0);
+    setStage("calibration");
+  }
+
   async function onCalibrationClick() {
     if (samplingDot) return;
     setError(null);
@@ -628,6 +671,7 @@ export function VideoStudyRunner({
     const run = runIdRef.current;
     const now = performance.now();
     const viewport = { width: window.innerWidth, height: window.innerHeight };
+    let fix: ReturnType<typeof assessFixation> = { ok: false, reason: "unstable" };
     const recentFrom = Math.max(
       now - 2000,
       rawFramesRef.current[0]?.t ?? now - 2000,
@@ -635,20 +679,60 @@ export function VideoStudyRunner({
     const captureMs = fixationWindowMs(
       frameStats(rawFramesRef.current, recentFrom, now).fps,
     );
-    await sleep(Math.max(900, captureMs + 200));
+    await sleep(Math.max(950, Math.min(captureMs + 150, 1050)));
+
+    while (performance.now() - now <= 3200) {
+      if (run !== runIdRef.current) return;
+      const end = performance.now();
+      fix = assessFixation(
+        rawFramesRef.current,
+        Math.max(now + 150, end - captureMs),
+        end,
+        viewport,
+      );
+      if (fix.ok || fix.reason === "saturated") break;
+      const preFrom = Math.max(dotShownAtRef.current + 300, now - captureMs);
+      const preTo = Math.min(end, now + 250);
+      if (preTo - preFrom >= 500) {
+        const preFix = assessFixation(rawFramesRef.current, preFrom, preTo, viewport);
+        if (preFix.ok || preFix.reason === "saturated") {
+          fix = preFix;
+          break;
+        }
+      }
+      await sleep(180);
+    }
 
     if (run !== runIdRef.current) return;
-    const end = performance.now();
-    const fix = assessFixation(
-      rawFramesRef.current,
-      Math.max(now + 150, end - captureMs),
-      end,
-      viewport,
-    );
     setSamplingDot(false);
     if (!fix.ok) {
+      if (fix.reason === "saturated") {
+        const point = calibPoints[calibIndex];
+        const moved = moveSaturatedTarget(
+          { x: point.x / viewport.width, y: point.y / viewport.height },
+          fix.saturation!,
+        );
+        if (moved && relocatedPointsRef.current.filter((i) => i === calibIndex).length < 3) {
+          relocatedPointsRef.current.push(calibIndex);
+          setCalibPoints((pts) =>
+            pts.map((p, i) =>
+              i === calibIndex
+                ? { x: moved.x * viewport.width, y: moved.y * viewport.height }
+                : p,
+            ),
+          );
+          setError(
+            "La estimación alcanzó el borde. Movimos este punto hacia el centro; míralo y vuelve a pulsarlo.",
+          );
+          return;
+        }
+        setError(
+          "La estimación sigue bloqueada en el borde. Centra mejor el rostro frente a la cámara y vuelve a intentarlo.",
+        );
+        return;
+      }
       setError(
-        "Mantén la mirada fija en el punto mientras haces clic.",
+        "No se obtuvo una fijación estable. Mantén la mirada fija en el punto y vuelve a hacer clic.",
       );
       return;
     }
@@ -680,6 +764,7 @@ export function VideoStudyRunner({
           : "No se pudo ajustar la calibración. Intenta de nuevo.",
       );
       calibrationPairsRef.current = [];
+      relocatedPointsRef.current = [];
       setCalibIndex(0);
     }
   }
@@ -842,6 +927,36 @@ export function VideoStudyRunner({
           }`}
         />
       </div>
+    );
+  }
+
+  if (stage === "calib-failed") {
+    return (
+      <ParticipantScreen>
+        <ScreenHeader
+          icon="alert"
+          eyebrow="Validación de calibración"
+          title={study.name}
+        />
+        <Section title="Precisión insuficiente">
+          {error ? <Alert tone="error">{error}</Alert> : null}
+          <div className="flex flex-wrap gap-3">
+            <Button type="button" onClick={restartCalibrationWithCamera}>
+              Recalibrar ahora
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => {
+                cleanup();
+                setStage("setup");
+              }}
+            >
+              Volver a configuración
+            </Button>
+          </div>
+        </Section>
+      </ParticipantScreen>
     );
   }
 

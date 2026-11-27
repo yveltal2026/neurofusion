@@ -14,6 +14,8 @@ La integración de una mejora no certifica su compatibilidad de acceso universit
 
 | ID | Edición | Implementación / integración | Validación en destino | Despliegue |
 | --- | --- | --- | --- | --- |
+| COG-20261126-calibracion-y-tabs-web | CognIA, origen | Integrado en `main` (sobre `d3847b2`) | `typecheck` (0 errores), `eslint` en archivos modificados (0 errores) y 9 suites Vitest focales aprobadas (67 pruebas de calibración/eyetracking/video/web + tabs/proxy/token); cámara física, Supabase real y sitio externo pendientes | Pendiente |
+| COG-20261126-calibracion-y-tabs-web | Anáhuac Mayab | Sin aplicar | Sin verificar; sin impacto esperado en autenticación ni roles | Sin verificar |
 | COG-20261126-adopcion-kit-marca | Aesteros, plataforma principal (origen) | Integrado en `main` desde `feat/branding-aesteros-kit` (implementación `acace9b`) | `npm run typecheck` (0 errores), `npx eslint` en archivos nuevos/modificados (0 errores nuevos), `npm test` (150/152 archivos y 1,362/1,365 pruebas OK; 2 fallos preexistentes en `VideoNeuroRunner.test.tsx` y `new-study-form.test.tsx`), `npm run build` OK | Despliegue de `main` pendiente de verificar |
 | COG-20261126-adopcion-kit-marca | Anáhuac Mayab | Sin aplicar; requiere adaptar activos/gráficas conservando identidad, dominios y acceso universitarios | Sin verificar | Sin verificar |
 | COG-20261126-reenvio-confirmacion-registro | CognIA, origen | Integrado en `main` (sobre `6cef71c`) | Vitest (`actions.test.ts`, `entrar-screen.test.tsx`, `rls-audit.test.ts`), `tsc --noEmit` y `eslint` con Supabase simulado; envío SMTP real pendiente | Pendiente |

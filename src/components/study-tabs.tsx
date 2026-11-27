@@ -44,6 +44,12 @@ const TABS = {
     t("report", "Informe", "/report"),
     t("settings", "Ajustes", "/settings"),
   ],
+  web_eye: [
+    t("overview", "Resumen"),
+    t("data", "Datos", "/data"),
+    t("analysis", "Análisis", "/analysis"),
+    t("settings", "Ajustes", "/settings"),
+  ],
   journey: [
     t("overview", "Capturas"),
     t("ratings", "Calificación", "/ratings"),
@@ -58,6 +64,8 @@ export type TabsVariant = keyof typeof TABS;
 export function studyTabsVariant(study: { tool_type: string; config: unknown }): TabsVariant {
   switch (getStudyTool(study)?.type) {
     case "eyetracking": return "eye";
+    case "web_eyetracking": return "web_eye";
+    case "web_visual": return "pieces";
     case "iat_variant": return "variant";
     case "survey": return "survey";
     case "seo": return "seo";

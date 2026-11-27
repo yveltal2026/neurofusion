@@ -29,3 +29,35 @@ it("selecciona la sección correcta al cambiar la vista o abrir una ruta de deta
   rerender(<StudyTabs id="study" variant="eye" active={studyTabForRoute("assets")} />);
   expect(screen.getByRole("link", { name: "Resumen", current: "page" })).toBeTruthy();
 });
+
+it("asigna las pestañas correctas a Eyetracking para Web y Análisis de Imagen Web", () => {
+  const { rerender } = render(
+    <StudyTabs
+      id="study"
+      variant={studyTabsVariant({ tool_type: "web_eyetracking", config: {} })}
+      active={studyTabForRoute("data")}
+    />,
+  );
+  expect(screen.getAllByRole("link").map((l) => [l.textContent?.trim(), l.getAttribute("href")])).toEqual([
+    ["Resumen", "/studies/study"],
+    ["Datos", "/studies/study/data"],
+    ["Análisis", "/studies/study/analysis"],
+    ["Ajustes", "/studies/study/settings"],
+  ]);
+  expect(screen.getByRole("link", { name: "Datos", current: "page" })).toBeTruthy();
+
+  rerender(
+    <StudyTabs
+      id="study"
+      variant={studyTabsVariant({ tool_type: "web_visual", config: {} })}
+      active={studyTabForRoute("compare")}
+    />,
+  );
+  expect(screen.getAllByRole("link").map((l) => [l.textContent?.trim(), l.getAttribute("href")])).toEqual([
+    ["Piezas", "/studies/study"],
+    ["Comparativa", "/studies/study/compare"],
+    ["Informe", "/studies/study/report"],
+    ["Ajustes", "/studies/study/settings"],
+  ]);
+  expect(screen.getByRole("link", { name: "Comparativa", current: "page" })).toBeTruthy();
+});
