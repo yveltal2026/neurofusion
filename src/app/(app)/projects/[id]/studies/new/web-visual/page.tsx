@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { requireUser } from "@/lib/auth/session";
 import { NewWebVisualStudyForm } from "@/tools/web-visual/ui/new-study-form";
 
-export const metadata = { title: "Nuevo análisis de imagen web" };
+export const metadata = { title: "Nuevo recorrido web" };
 
 export default async function NewWebVisualStudyPage({
   params,
@@ -22,10 +22,10 @@ export default async function NewWebVisualStudyPage({
     <div className="space-y-6">
       <div>
         <Breadcrumbs
-          items={newStudyCrumbs(id, project.name, "Análisis de Imagen Web")}
+          items={newStudyCrumbs(id, project.name, "Recorrido web")}
         />
         <h1 className="mt-1 text-3xl font-bold tracking-tight">
-          Nuevo análisis de Imagen Web
+          Nuevo recorrido web
         </h1>
         <p className="mt-1 text-sm text-muted">
           Sube capturas de pantalla de tu sitio (desktop o móvil) para evaluar

@@ -44,6 +44,7 @@ export function VisualReportDashboard({
           </h2>
           <ReportBars
             max={5}
+            evidence="estimated"
             rows={snapshot.criteria.map((criterion) => ({
               label: criterion.label,
               value: criterion.mean,

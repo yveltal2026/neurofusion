@@ -54,18 +54,18 @@ describe("NewStudyPage · selección de herramientas con cards", () => {
     expect(screen.getByText("Crear una batería")).toBeTruthy();
 
     // Cards individuales de estudios
-    expect(screen.getByText("Eye tracking con webcam")).toBeTruthy();
+    expect(screen.getByText("Seguimiento ocular")).toBeTruthy();
 
     expect(screen.getByText("Análisis visual con IA")).toBeTruthy();
     expect(screen.getAllByText("Estimado").length).toBeGreaterThanOrEqual(1);
 
-    expect(screen.getByText("Test de Asociación Implícita (IAT)")).toBeTruthy();
-    expect(screen.getByText("Variantes del IAT (SC-IAT, Go/No-Go, priming)")).toBeTruthy();
+    expect(screen.getByText("Asociación implícita")).toBeTruthy();
+    expect(screen.getByText("Variantes implícitas")).toBeTruthy();
 
     expect(screen.getByText("Encuesta")).toBeTruthy();
     expect(screen.getByText("Auditoría SEO")).toBeTruthy();
-    expect(screen.getByText("Análisis de Imagen Web")).toBeTruthy();
-    expect(screen.getByText("Eyetracking para Web")).toBeTruthy();
+    expect(screen.getByText("Recorrido web")).toBeTruthy();
+    expect(screen.getByText("Seguimiento ocular web")).toBeTruthy();
 
     // Card de combinación (batería)
     expect(screen.getByText("Armar batería")).toBeTruthy();

@@ -4,6 +4,8 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
+  ErrorBar,
   Legend,
   ReferenceLine,
   ResponsiveContainer,
@@ -12,158 +14,149 @@ import {
   YAxis,
 } from "recharts";
 import type { ConcordanceRow, DirectionRow, HistogramRow, MeanDRow } from "@/tools/iat/analysis/charts";
+import { AesterosChartPatterns, ChartFrame } from "./chart-frame";
 
-export const COLORS = {
-  a: "var(--chart-1)",
-  b: "var(--chart-2)",
-  neutral: "var(--chart-4)",
-  consistent: "var(--chart-3)",
-  dissonant: "var(--chart-5)",
+const AXIS = { fontSize: 12, fill: "var(--muted)" } as const;
+const GRID = { stroke: "var(--border)", strokeOpacity: 0.45, strokeDasharray: "3 3" } as const;
+const TIP = {
+  backgroundColor: "var(--surface)",
+  border: "1px solid var(--border)",
+  borderRadius: "10px",
+  color: "var(--foreground)",
+  fontSize: "12px",
 } as const;
 
-const AXIS = { fill: "currentColor", fontSize: 12 } as const;
-/** El texto de la leyenda va en tinta (el color de la serie está en la muestra), por contraste. */
-const legendText = (value: string) => <span style={{ color: "var(--foreground)" }}>{value}</span>;
-const GRID = "currentColor";
-const tooltipStyle = { background: "var(--background)", border: "1px solid var(--border)", borderRadius: 6, fontSize: 12 };
-
-function ChartFrame({ title, caption, children }: { title: string; caption?: string; children: React.ReactNode }) {
-  return (
-    <figure className="space-y-2">
-      <figcaption>
-        <p className="text-base font-semibold text-heading">{title}</p>
-        {caption ? <p className="text-xs text-muted">{caption}</p> : null}
-      </figcaption>
-      <div className="text-muted" style={{ height: 260 }}>
-        {children}
-      </div>
-    </figure>
-  );
-}
-
 export function MeanDChart({ rows }: { rows: MeanDRow[] }) {
-  const extent = Math.max(0.5, ...rows.flatMap((row) => [Math.abs(row.low), Math.abs(row.high)]));
-  const bound = Math.ceil(extent * 2) / 2;
-  const scale = (value: number) => ((value + bound) / (2 * bound)) * 100;
-  const valueText = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 2 });
-
+  const totalN = rows.reduce((max, r) => Math.max(max, r.n), 0);
   return (
-    <figure className="space-y-4" aria-label="D medio por dimensión">
-      <figcaption className="space-y-1">
-        <p className="font-bold">D medio por dimensión</p>
-        <p className="text-sm text-muted">La banda representa el IC del 95 %. Si cruza cero, el intervalo incluye la ausencia de efecto (ns).</p>
-      </figcaption>
-      <div className="flex justify-between text-xs text-muted tabular-nums" aria-hidden="true">
-        <span>{valueText.format(-bound)}</span><span>0</span><span>{valueText.format(bound)}</span>
-      </div>
-      <ul className="space-y-4">
-        {rows.map(({ label, mean, low, high, n }) => {
-          const crossesZero = low <= 0 && high >= 0;
-          return (
-            <li key={label} className="space-y-1">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-                <span className="font-semibold">{label}</span>
-                <span className="text-xs text-muted tabular-nums">
-                  D {valueText.format(mean)} · IC {valueText.format(low)} a {valueText.format(high)} · n = {n}{crossesZero ? " · ns" : ""}
-                </span>
-              </div>
-              <div aria-hidden="true" className="relative h-7 rounded-md bg-surface-muted/55">
-                <span className="absolute inset-y-0 left-1/2 border-l border-heading/50" />
-                <span
-                  className={`absolute inset-y-1 rounded-full bg-[linear-gradient(to_right,transparent,var(--chart-1),transparent)] ${crossesZero ? "opacity-50" : ""}`}
-                  style={{ left: `${scale(low)}%`, width: `${scale(high) - scale(low)}%` }}
+    <ChartFrame
+      title="Efecto implícito medio (D-score)"
+      evidence="measured"
+      sampleLabel={totalN ? `n = ${totalN}` : undefined}
+      method="Media por dimensión con IC 95 %"
+      exportFilename="iat-mean-d"
+    >
+      <div className="h-64 w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={rows} layout="vertical" margin={{ top: 8, right: 24, left: 16, bottom: 8 }}>
+            <AesterosChartPatterns idPrefix="iat-d" />
+            <CartesianGrid {...GRID} horizontal={false} />
+            <XAxis type="number" domain={[-1.5, 1.5]} tick={AXIS} />
+            <YAxis type="category" dataKey="label" width={130} tick={AXIS} />
+            <Tooltip
+              contentStyle={TIP}
+              formatter={(v) => [Number(v ?? 0).toFixed(2), "D-score medio"]}
+            />
+            <ReferenceLine x={0} stroke="var(--foreground)" strokeOpacity={0.55} />
+            <Bar dataKey="mean" radius={[4, 4, 4, 4]} isAnimationActive={false}>
+              {rows.map((row) => (
+                <Cell
+                  key={row.label}
+                  fill={row.mean >= 0 ? "var(--chart-1)" : "var(--chart-2)"}
                 />
-                <span className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-heading" style={{ left: `${scale(mean)}%` }} />
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </figure>
-  );
-}
-
-export function HistogramChart({ title, rows }: { title: string; rows: HistogramRow[] }) {
-  return (
-    <ChartFrame title={title} caption="Número de participantes por rango de D (clases de 0.25).">
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={rows} margin={{ top: 8, right: 8, left: 0, bottom: 4 }} barCategoryGap={1}>
-          <CartesianGrid stroke={GRID} strokeOpacity={0.12} vertical={false} />
-          <XAxis dataKey="from" tick={AXIS} tickFormatter={(v: number) => v.toFixed(1)} interval={3} />
-          <YAxis tick={AXIS} allowDecimals={false} />
-          <Tooltip contentStyle={tooltipStyle} labelFormatter={(_, p) => p?.[0]?.payload?.range ?? ""} formatter={(v) => [String(v), "Participantes"]} />
-          <ReferenceLine x={0} stroke="currentColor" strokeOpacity={0.6} />
-          <Bar dataKey="count" name="Participantes" fill={COLORS.a} />
-        </BarChart>
-      </ResponsiveContainer>
+              ))}
+              <ErrorBar dataKey="error" width={4} strokeWidth={1.6} stroke="var(--chart-4)" />
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
     </ChartFrame>
   );
 }
 
-type StackRow = Record<string, string | number>;
-
-function StackedPercent({
-  title,
-  caption,
-  rows,
-  series,
-}: {
-  title: string;
-  caption: string;
-  rows: StackRow[];
-  series: { key: string; name: string; color: string }[];
-}) {
-  const height = Math.max(180, rows.length * 56 + 70);
+export function HistogramChart({ title, rows }: { title: string; rows: HistogramRow[] }) {
+  const total = rows.reduce((sum, r) => sum + r.count, 0);
   return (
-    <figure className="space-y-2">
-      <figcaption>
-        <p className="text-base font-semibold text-heading">{title}</p>
-        <p className="text-xs text-muted">{caption}</p>
-      </figcaption>
-      <div className="text-muted" style={{ height }}>
+    <ChartFrame
+      title={title}
+      evidence="measured"
+      sampleLabel={`n = ${total}`}
+      method="Distribución de D-score individual"
+      exportFilename="iat-histograma"
+    >
+      <div className="h-56 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 12, left: 8, bottom: 4 }} stackOffset="expand">
-            <CartesianGrid stroke={GRID} strokeOpacity={0.12} horizontal={false} />
-            <XAxis type="number" tick={AXIS} tickFormatter={(v: number) => `${Math.round(v * 100)} %`} />
-            <YAxis type="category" dataKey="label" tick={AXIS} width={110} />
-            <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${typeof v === "number" ? v : Number(v)} %`} />
-            <Legend wrapperStyle={{ fontSize: 12 }} formatter={legendText} />
-            {series.map((s) => (
-              <Bar key={s.key} dataKey={s.key} name={s.name} stackId="p" fill={s.color} />
-            ))}
+          <BarChart data={rows} margin={{ top: 8, right: 12, left: 0, bottom: 8 }}>
+            <AesterosChartPatterns idPrefix="iat-hist" />
+            <CartesianGrid {...GRID} vertical={false} />
+            <XAxis dataKey="range" tick={AXIS} />
+            <YAxis allowDecimals={false} tick={AXIS} />
+            <Tooltip contentStyle={TIP} formatter={(v) => [v ?? 0, "Participantes"]} />
+            <Bar
+              dataKey="count"
+              fill="var(--chart-1)"
+              radius={[4, 4, 0, 0]}
+              isAnimationActive={false}
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>
-    </figure>
+    </ChartFrame>
   );
 }
 
-export function DirectionChart({ rows, labelA, labelB }: { rows: DirectionRow[]; labelA: string; labelB: string }) {
+export function DirectionChart({
+  rows,
+  labelA,
+  labelB,
+}: {
+  rows: DirectionRow[];
+  labelA: string;
+  labelB: string;
+}) {
+  const totalN = rows.reduce((max, r) => Math.max(max, r.n), 0);
   return (
-    <StackedPercent
-      title="Preferencia implícita por participante"
-      caption="Porcentaje de participantes según hacia qué marca se inclina su D (|D| < 0.15 = sin preferencia clara)."
-      rows={rows as unknown as StackRow[]}
-      series={[
-        { key: "A", name: `Favorece a ${labelA}`, color: COLORS.a },
-        { key: "none", name: "Sin preferencia clara", color: COLORS.neutral },
-        { key: "B", name: `Favorece a ${labelB}`, color: COLORS.b },
-      ]}
-    />
+    <ChartFrame
+      title="Dirección de las asociaciones"
+      evidence="measured"
+      sampleLabel={totalN ? `n = ${totalN}` : undefined}
+      method="Proporción de participantes según preferencia implícita"
+      exportFilename="iat-direccion"
+    >
+      <div className="h-64 w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={rows} layout="vertical" margin={{ top: 8, right: 16, left: 16, bottom: 8 }}>
+            <AesterosChartPatterns idPrefix="iat-dir" />
+            <CartesianGrid {...GRID} horizontal={false} />
+            <XAxis type="number" domain={[0, 100]} unit=" %" tick={AXIS} />
+            <YAxis type="category" dataKey="label" width={130} tick={AXIS} />
+            <Tooltip contentStyle={TIP} formatter={(v) => [`${v ?? 0} %`, "Participantes"]} />
+            <Legend wrapperStyle={{ fontSize: 12 }} />
+            <Bar dataKey="A" stackId="dir" name={labelA} fill="var(--chart-1)" isAnimationActive={false} />
+            <Bar dataKey="none" stackId="dir" name="Sin preferencia" fill="var(--chart-4)" isAnimationActive={false} />
+            <Bar dataKey="B" stackId="dir" name={labelB} fill="var(--chart-2)" isAnimationActive={false} />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+    </ChartFrame>
   );
 }
 
 export function ConcordanceChart({ rows }: { rows: ConcordanceRow[] }) {
+  const totalN = rows.reduce((max, r) => Math.max(max, r.n), 0);
   return (
-    <StackedPercent
-      title="Implícito vs. explícito"
-      caption="Consistente: la asociación implícita y la preferencia declarada coinciden. Disonante: apuntan a marcas opuestas. Parcial: una de las dos es neutra."
-      rows={rows as unknown as StackRow[]}
-      series={[
-        { key: "consistent", name: "Consistente", color: COLORS.consistent },
-        { key: "partial", name: "Parcial", color: COLORS.neutral },
-        { key: "dissonant", name: "Disonante", color: COLORS.dissonant },
-      ]}
-    />
+    <ChartFrame
+      title="Concordancia implícito vs. explícito"
+      evidence="measured"
+      sampleLabel={totalN ? `n = ${totalN}` : undefined}
+      method="Coincidencia entre D-score y respuesta declarada"
+      exportFilename="iat-concordancia"
+    >
+      <div className="h-64 w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={rows} layout="vertical" margin={{ top: 8, right: 16, left: 16, bottom: 8 }}>
+            <AesterosChartPatterns idPrefix="iat-conc" />
+            <CartesianGrid {...GRID} horizontal={false} />
+            <XAxis type="number" domain={[0, 100]} unit=" %" tick={AXIS} />
+            <YAxis type="category" dataKey="label" width={130} tick={AXIS} />
+            <Tooltip contentStyle={TIP} formatter={(v) => [`${v ?? 0} %`, "Participantes"]} />
+            <Legend wrapperStyle={{ fontSize: 12 }} />
+            <Bar dataKey="consistent" stackId="conc" name="Consistente" fill="var(--chart-1)" isAnimationActive={false} />
+            <Bar dataKey="partial" stackId="conc" name="Parcial" fill="var(--chart-2)" isAnimationActive={false} />
+            <Bar dataKey="dissonant" stackId="conc" name="Discrepante" fill="var(--chart-3)" isAnimationActive={false} />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+    </ChartFrame>
   );
 }

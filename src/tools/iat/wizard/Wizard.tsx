@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
+import { Icon } from "@/components/brand/icon";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -137,9 +138,7 @@ export function Wizard({ projectId, projectName, aiAvailable = false }: { projec
                   }`}
                 >
                   {i < stepIndex ? (
-                    <svg viewBox="0 0 40 40" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="M9 21l8 8 14-16" />
-                    </svg>
+                    <Icon name="check" className="size-3.5" ink="tinta" />
                   ) : (
                     i + 1
                   )}

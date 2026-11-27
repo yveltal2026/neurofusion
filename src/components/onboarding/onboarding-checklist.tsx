@@ -103,12 +103,12 @@ export function OnboardingChecklist({
     <>
       <section
         aria-labelledby="onboarding-heading"
-        className="glass-panel rounded-panel border border-amber-500/30 p-5 sm:p-6"
+        className="glass-panel rounded-panel border border-primary/35 p-5 sm:p-6"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-bold text-amber-800 dark:text-amber-300">
+              <span className="rounded-full border border-primary/30 bg-primary/15 px-2.5 py-0.5 text-xs font-bold text-accent-ink">
                 {summary.isComplete
                   ? "¡Onboarding completo! +30 créditos desbloqueados"
                   : `Duplica tus créditos · +${summary.remainingCredits} disponibles`}
@@ -148,7 +148,7 @@ export function OnboardingChecklist({
           className="mt-4 h-2 w-full overflow-hidden rounded-full bg-surface-muted"
         >
           <div
-            className="h-full rounded-full bg-amber-500 transition-all duration-300 motion-reduce:transition-none"
+            className="h-full rounded-full bg-primary transition-all duration-300 motion-reduce:transition-none"
             style={{ width: `${summary.percent}%` }}
           />
         </div>
@@ -166,7 +166,7 @@ export function OnboardingChecklist({
                 key={mission.id}
                 className={`flex items-start justify-between gap-3 rounded-xl border px-3.5 py-3 ${
                   done
-                    ? "border-emerald-500/30 bg-emerald-500/5"
+                    ? "border-success/35 bg-success/8"
                     : "border-border bg-surface/60"
                 }`}
               >
@@ -175,7 +175,7 @@ export function OnboardingChecklist({
                     aria-hidden="true"
                     className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                       done
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-success text-surface"
                         : "border border-border bg-surface text-muted"
                     }`}
                   >
@@ -193,14 +193,14 @@ export function OnboardingChecklist({
                         <button
                           type="button"
                           onClick={() => setTourOpen(true)}
-                          className="mt-1.5 text-xs font-semibold text-accent-text hover:underline"
+                          className="mt-1.5 text-xs font-semibold text-accent-ink hover:underline"
                         >
                           {mission.actionLabel} →
                         </button>
                       ) : (
                         <Link
                           href={targetHref}
-                          className="mt-1.5 inline-block text-xs font-semibold text-accent-text hover:underline"
+                          className="mt-1.5 inline-block text-xs font-semibold text-accent-ink hover:underline"
                         >
                           {mission.actionLabel} →
                         </Link>
@@ -211,8 +211,8 @@ export function OnboardingChecklist({
                 <span
                   className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums ${
                     done
-                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                      : "bg-amber-500/15 text-amber-800 dark:text-amber-300"
+                      ? "bg-success/15 text-success"
+                      : "bg-primary/15 text-accent-ink"
                   }`}
                 >
                   +{mission.rewardCredits}

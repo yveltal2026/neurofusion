@@ -5,6 +5,7 @@ import { Alert } from "@/components/ui/alert";
 import { Block } from "@/components/ui/card";
 import { SectionTitle } from "@/components/ui/section-title";
 import { EmptyState } from "@/components/ui/empty-state";
+import { EvidenceBadge } from "@/components/ui/evidence-badge";
 import type { SeoAuditRow, StudyRow } from "@/lib/db/types";
 import { createClient } from "@/lib/supabase/server";
 import { seoConfigSchema } from "../config";
@@ -143,7 +144,10 @@ export async function SeoOverview({
       ) : null}
 
       <section className="space-y-3">
-        <SectionTitle icon="layers">Auditorías</SectionTitle>
+        <div className="flex flex-wrap items-center gap-2">
+          <SectionTitle icon="layers">Auditorías</SectionTitle>
+          <EvidenceBadge kind="modeled" />
+        </div>
         <p className="text-xs text-muted">
           Se muestran las últimas 50 auditorías de este estudio.
         </p>

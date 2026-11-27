@@ -142,17 +142,21 @@ export function attentionField(aois: Aoi[], gw: number, gh: number, aspect = 1):
   return acc;
 }
 
-/** Paleta amarillo → naranja → rojo (sin tonos azules, que se pierden sobre fondos oscuros). */
+/** Escala oficial Aesteros (8 pasos de crema cálida #FFF7E6 a ámbar #FFB000 y brasa #8A2C00). */
 const HEAT_STOPS: readonly (readonly [number, number, number])[] = [
-  [255, 226, 0],
-  [255, 140, 0],
-  [220, 20, 30],
+  [255, 247, 230], // --aesteros-calor-1 (#fff7e6)
+  [255, 228, 179], // --aesteros-calor-2 (#ffe4b3)
+  [255, 203, 102], // --aesteros-calor-3 (#ffcb66)
+  [255, 176, 0],   // --aesteros-calor-4 (#ffb000)
+  [255, 140, 0],   // --aesteros-calor-5 (#ff8c00)
+  [255, 106, 0],   // --aesteros-calor-6 (#ff6a00)
+  [214, 75, 0],    // --aesteros-calor-7 (#d64b00)
+  [138, 44, 0],    // --aesteros-calor-8 (#8a2c00)
 ];
 
 /**
  * Color del mapa de calor. Por debajo del umbral es transparente y la opacidad crece gradualmente
- * desde ahí (sin borde duro ni velo sobre toda la imagen). La paleta amarillo–naranja–rojo se ve
- * tanto sobre fondos claros como oscuros; lo frío se indica aparte con un contorno.
+ * desde ahí hasta ~85 % (217) para conservar contraste sobre fondos claros y oscuros.
  */
 export function heatColor(v: number, threshold = 0.22): [number, number, number, number] {
   if (v <= threshold) return [0, 0, 0, 0];
@@ -162,7 +166,6 @@ export function heatColor(v: number, threshold = 0.22): [number, number, number,
   const f = seg - i;
   const [r0, g0, b0] = HEAT_STOPS[i];
   const [r1, g1, b1] = HEAT_STOPS[i + 1];
-  // La opacidad arranca en 0 y sube rápido: el calor suave se ve, pero no tiñe toda la imagen.
-  const alpha = 0.78 * Math.min(1, t * 2.2);
+  const alpha = 0.85 * Math.min(1, t * 2.2);
   return [Math.round(r0 + (r1 - r0) * f), Math.round(g0 + (g1 - g0) * f), Math.round(b0 + (b1 - b0) * f), Math.round(alpha * 255)];
 }

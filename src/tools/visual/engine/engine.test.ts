@@ -276,17 +276,18 @@ describe("mapa de calor: contención, cabeza y paleta", () => {
     expect(cell(f, 0.75, 0.45)).toBeGreaterThan(0.9); // dentro de la caja grande, calor pleno
   });
 
-  it("la paleta no usa azules (se pierden sobre fondos oscuros) y la opacidad crece gradualmente", () => {
+  it("usa la escala cálida oficial Aesteros (sin fríos azules) y la opacidad crece gradualmente hasta ~85 %", () => {
     for (let v = 0.25; v <= 1; v += 0.05) {
-      const [, , b] = heatColor(v);
-      expect(b).toBeLessThan(80);
+      const [r, g, b] = heatColor(v);
+      expect(r).toBeGreaterThanOrEqual(g);
+      expect(g).toBeGreaterThanOrEqual(b);
     }
     const alphas = [0.23, 0.3, 0.4, 0.6, 0.9].map((v) => heatColor(v)[3]);
     expect([...alphas].sort((a, b) => a - b)).toEqual(alphas);
     expect(alphas[0]).toBeLessThan(40); // apenas sobre el umbral casi no tiñe
-    expect(heatColor(1)[3]).toBeGreaterThan(180);
-    // rojo en lo más atractivo, amarillo en lo suave
-    expect(heatColor(1).slice(0, 3)).toEqual([220, 20, 30]);
+    expect(heatColor(1)[3]).toBeGreaterThanOrEqual(215);
+    // brasa profunda (#8A2C00) en el foco máximo y crema/ámbar cálido al inicio
+    expect(heatColor(1).slice(0, 3)).toEqual([138, 44, 0]);
     expect(heatColor(0.3)[0]).toBe(255);
   });
 });

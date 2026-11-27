@@ -23,12 +23,12 @@
   --warning: #885200;
   --danger: #b3261e;
   --danger-foreground: #ffffff;
-  --chart-1: #b66f00;
-  --chart-2: #7a3e12;
-  --chart-3: #846d43;
+  --chart-1: #14110c;
+  --chart-2: #ffb000;
+  --chart-3: #ff6a00;
   --chart-4: #5c564b;
-  --chart-5: #a6502e;
-  --chart-6: #40392d;
+  --chart-5: #ffb89a;
+  --chart-6: #b59a6a;
   --glass: rgb(255 255 255 / 84%);
   --glass-border: rgb(255 255 255 / 92%);
   --glass-shadow: 0 22px 46px -28px rgb(20 17 12 / 14%);
@@ -36,12 +36,38 @@
 
 :root {
   @apply modo-claro;
+  /* Tokens oficiales del kit Aesteros (aesteros-colores.css) */
+  --aesteros-negro: #000000;
+  --aesteros-crema: #fff7e6;
+  --aesteros-ambar: #ffb000;
+  --aesteros-naranja: #ff6a00;
+  --aesteros-durazno: #ffb89a;
+  --aesteros-arena: #efe3cb;
+  --aesteros-grafito: #5c564b;
+  --aesteros-fuente: var(--font-archivo), "Archivo", sans-serif;
+  --aesteros-calor-1: #fff7e6;
+  --aesteros-calor-2: #ffe4b3;
+  --aesteros-calor-3: #ffcb66;
+  --aesteros-calor-4: #ffb000;
+  --aesteros-calor-5: #ff8c00;
+  --aesteros-calor-6: #ff6a00;
+  --aesteros-calor-7: #d64b00;
+  --aesteros-calor-8: #8a2c00;
+  --mov-micro: 160ms;
+  --mov-corto: 360ms;
+  --mov-medio: 720ms;
+  --mov-largo: 1400ms;
+  --mov-escena: 2400ms;
+  --curva-enfocar: cubic-bezier(.16, .84, .24, 1);
+  --curva-desenfocar: cubic-bezier(.6, 0, .84, .2);
+  --curva-trasladar: cubic-bezier(.65, 0, .35, 1);
+  --desenfoque-inicial: 16px;
   --deep-glow: radial-gradient(ellipse at 100% 0%, #3d2a06 0%, transparent 49%),
     radial-gradient(ellipse at 0% 100%, #2e1708 0%, transparent 50%), #0b0907;
-  --ease-enfocar: cubic-bezier(.16, .84, .24, 1);
-  --duracion-micro: 160ms;
-  --duracion-corta: 360ms;
-  --duracion-media: 720ms;
+  --ease-enfocar: var(--curva-enfocar);
+  --duracion-micro: var(--mov-micro);
+  --duracion-corta: var(--mov-corto);
+  --duracion-media: var(--mov-medio);
 }
 
 @utility modo-profundo {
@@ -61,12 +87,12 @@
   --warning: #ffc562;
   --danger: #ff9b92;
   --danger-foreground: #14110c;
-  --chart-1: #ffb000;
-  --chart-2: #d9935a;
-  --chart-3: #b59a6a;
-  --chart-4: #bdb3a1;
-  --chart-5: #ef9a73;
-  --chart-6: #fff7e6;
+  --chart-1: #fff7e6;
+  --chart-2: #ffb000;
+  --chart-3: #ff8c00;
+  --chart-4: #c6bba6;
+  --chart-5: #ffb89a;
+  --chart-6: #d2b889;
   --glass: rgb(39 30 18 / 78%);
   --glass-border: rgb(255 247 230 / 16%);
   --glass-shadow: 0 28px 50px -34px #000;
@@ -91,6 +117,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-body: var(--foreground);
   --color-heading: var(--heading);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
@@ -99,6 +126,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-ink);
   --color-control: var(--control);
   --color-deep: var(--deep);
   --color-deep-2: var(--deep-2);
@@ -108,6 +136,9 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-danger-foreground: var(--danger-foreground);
+  --color-naranja: var(--aesteros-naranja);
+  --color-durazno: var(--aesteros-durazno);
+  --color-arena: var(--aesteros-arena);
   /* Nombres heredados de las clases usadas por los módulos y corredores. */
   --color-neuro: var(--neuro, var(--primary));
   --color-neuro-soft: color-mix(in srgb, var(--primary) 50%, var(--surface));
@@ -223,7 +254,7 @@
 @utility page-title {
   font-size: clamp(1.875rem, 3vw, 2.375rem);
   font-weight: 800;
-  font-stretch: 110%;
+  font-stretch: 114%;
   line-height: 1.1;
 }
 
@@ -250,8 +281,28 @@ progress.brand-progress {
 }
 
 @keyframes aesteros-focus {
-  from { opacity: 0; filter: blur(16px); }
+  from { opacity: 0; filter: blur(var(--desenfoque-inicial, 16px)); }
   to { opacity: 1; filter: none; }
+}
+
+@keyframes aesteros-stamp-in {
+  from { opacity: 0; transform: scale(1.12); filter: blur(4px); }
+  to { opacity: 1; transform: scale(1); filter: none; }
+}
+
+@keyframes aesteros-dot-a {
+  0%, 100% { filter: blur(0px); opacity: 1; transform: scale(1); }
+  50% { filter: blur(4px); opacity: 0.45; transform: scale(1.18); }
+}
+
+@keyframes aesteros-dot-b {
+  0%, 100% { filter: blur(4px); opacity: 0.55; transform: scale(1.18); }
+  50% { filter: blur(0px); opacity: 1; transform: scale(1); }
+}
+
+@keyframes aesteros-pulse-halo {
+  0%, 100% { transform: scale(1); opacity: 0.72; }
+  50% { transform: scale(1.55); opacity: 0.2; }
 }
 
 @utility animate-rise {
@@ -259,9 +310,25 @@ progress.brand-progress {
   animation-delay: var(--rise-delay, 0s);
 }
 
+@utility animate-stamp {
+  animation: aesteros-stamp-in 420ms var(--curva-enfocar) both;
+}
+
+@utility aesteros-dot-solid {
+  animation: aesteros-dot-a 1.6s var(--curva-trasladar) infinite;
+}
+
+@utility aesteros-dot-fuzzy {
+  animation: aesteros-dot-b 1.6s var(--curva-trasladar) infinite;
+}
+
+@utility aesteros-halo-pulse {
+  animation: aesteros-pulse-halo 1.4s var(--curva-trasladar) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-rise { animation: none; }
+  .animate-rise, .animate-stamp, .aesteros-dot-solid, .aesteros-dot-fuzzy, .aesteros-halo-pulse { animation: none; }
 }
 
 @media print {
@@ -276,12 +343,12 @@ progress.brand-progress {
     --muted: #5c564b;
     --border: #d7c8ac;
     --accent-ink: #7a3e12;
-    --chart-1: #946000;
-    --chart-2: #7a3e12;
-    --chart-3: #846d43;
+    --chart-1: #14110c;
+    --chart-2: #b66f00;
+    --chart-3: #d64b00;
     --chart-4: #5c564b;
     --chart-5: #a6502e;
-    --chart-6: #40392d;
+    --chart-6: #846d43;
   }
   body {
     background: #fff;
@@ -293,6 +360,9 @@ progress.brand-progress {
     background: #fff;
     box-shadow: none;
     backdrop-filter: none;
+  }
+  .animate-rise, .animate-stamp {
+    animation: none;
   }
 }
 

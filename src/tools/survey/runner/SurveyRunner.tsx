@@ -450,7 +450,7 @@ export function SurveyRunner({
       data-device={device?.deviceType}
     >
       {preview ? (
-        <div className="bg-amber-500/15 px-4 py-1.5 text-center text-xs text-amber-800 dark:text-amber-200">
+        <div className="bg-primary/15 px-4 py-1.5 text-center text-xs font-medium text-heading">
           Vista previa: no se guarda ningún dato.
         </div>
       ) : null}

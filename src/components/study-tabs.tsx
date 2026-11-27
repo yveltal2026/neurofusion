@@ -15,10 +15,10 @@ const ICONS: Record<TabKey, IconName> = {
   data: "table",
   sessions: "table",
   analysis: "results",
-  compare: "target",
+  compare: "comparar",
   ratings: "flag",
   results: "results",
-  report: "survey",
+  report: "informe",
   settings: "settings",
   responses: "table",
 };
@@ -96,7 +96,7 @@ export function StudyTabs({ id, active, variant = "iat" }: { id: string; active:
           aria-current={tab.key === active ? "page" : undefined}
           className="workspace-nav-link"
         >
-          <Icon name={variant === "eye" && tab.key === "results" ? "eye" : tab.icon} className="size-5" />
+          <Icon name={variant === "eye" && tab.key === "results" ? "mirada" : tab.icon} className="size-5" />
           {tab.label}
         </Link>
       ))}

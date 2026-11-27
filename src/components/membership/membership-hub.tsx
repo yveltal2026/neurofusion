@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
+import { BrandIllustration } from "@/components/brand/illustration";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonClass } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -212,25 +213,31 @@ export function MembershipHub({
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {displayedOffers.map((offer) => {
             const active = selectedPlan === offer.id;
+            const isAcademicOffer =
+              offer.id === "academic_teacher" || offer.id === "academic_institution";
             return (
               <article
                 key={offer.id}
                 className={`glass-panel flex flex-col justify-between rounded-panel border p-5 sm:p-6 ${
-                  active ? "border-amber-500 ring-2 ring-amber-500/20" : "border-border"
+                  active ? "border-primary ring-2 ring-primary/20" : "border-border"
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-lg font-bold text-heading">{offer.title}</h3>
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <BrandIllustration
+                      name={isAcademicOffer ? "plan-gratuito" : "plan-pago"}
+                      className="size-11 shrink-0"
+                    />
                     {offer.recommended ? (
                       <StatusBadge tone="warning">Recomendado</StatusBadge>
                     ) : null}
                   </div>
+                  <h3 className="text-lg font-bold text-heading">{offer.title}</h3>
                   <p className="mt-1.5 text-xs text-muted">{offer.subtitle}</p>
-                  <ul className="mt-4 space-y-2 text-sm text-body">
+                  <ul className="mt-4 space-y-2 text-sm text-foreground">
                     {offer.highlights.map((h) => (
                       <li key={h} className="flex items-start gap-2">
-                        <span aria-hidden="true" className="font-bold text-emerald-600">
+                        <span aria-hidden="true" className="font-bold text-success">
                           ✓
                         </span>
                         <span>{h}</span>
@@ -440,7 +447,7 @@ export function MembershipHub({
                       <td
                         className={`py-2 pr-3 text-right font-bold tabular-nums ${
                           row.delta > 0
-                            ? "text-emerald-600 dark:text-emerald-400"
+                            ? "text-success"
                             : "text-heading"
                         }`}
                       >

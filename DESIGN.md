@@ -233,3 +233,15 @@ Táctiles, con altura mínima garantizada de `44px` (`h-11` / `min-h-11`), tipog
 - **Don't** usar el color ámbar (`primary`) como fondo decorativo de tarjetas o secciones enteras; resérvalo para acciones primarias y señales de IA.
 - **Don't** ocultar metadatos de estado (`StatusBadge`) en pantallas pequeñas (`< sm`) dentro de listas de filas.
 - **Don't** introducir tipografías externas ni omitir `motion-reduce:transition-none` en transiciones interactivas.
+
+
+## Brand Kit Integration (Manual v2.7)
+
+- **Tokens (`globals.css`)**: `--aesteros-calor-1..8` (heat ramp `#fff7e6` -> `#8a2c00`), `--mov-*`, `--curva-*`, `--desenfoque-inicial`, and updated `--chart-1..6` (Series A in primary ink `#14110c` light / `#fff7e6` dark, Series B in `#ffb000`). Compatibility aliases `--color-neuro-*` remain for reaction themes.
+- **Icons & Illustrations**: Official sprite (`iconos.svg` + `iconos-tinta.svg`, 55 IDs) via `Icon`, plus all 46 illustrations + 3 covers (`portada-*`) via `BrandIllustration`.
+- **Charts & Evidence Encoding**: Every data chart wraps `<ChartFrame>` with bottom honesty strip (`EvidenceBadge`, `n`, method, SVG export). Visual shape conveys evidence:
+  - *Medido*: solid fill + solid line.
+  - *Estimado*: diagonal hatch pattern + `8px` Aesteros heat legend (`#fff7e6` -> `#8a2c00`).
+  - *Modelado*: dotted/low-opacity fill + dashed outline/stroke.
+  - *Van Westendorp*: 4 distinct line dash patterns; *Gabor-Granger*: bars (%) + dashed expected revenue line.
+- **Motion & Opt-in UI Sound**: Workspace loading uses the Two-Dots (`aesteros-dot-solid` / `aesteros-dot-fuzzy`) focus motif; calibration dots pulse via `aesteros-halo-pulse`. Reduced motion disables decorative animation. `src/lib/brand-sound.ts` (`ui-*.wav`) is OFF by default (toggleable in `/settings`) and strictly silenced on `/s/*` and `/b/*` participant routes.

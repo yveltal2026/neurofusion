@@ -17,14 +17,14 @@ export function PlanCreditBadge({
       title="Ver plan, límites y créditos en Ajustes"
       className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold transition ${
         lowCredits
-          ? "border-amber-500/50 bg-amber-500/10 text-amber-800 hover:bg-amber-500/20 dark:text-amber-300"
+          ? "border-primary/55 bg-primary/12 text-accent-ink hover:bg-primary/20"
           : "border-control bg-surface-muted/70 text-heading hover:bg-surface-muted"
       }`}
     >
       <span
         className={`rounded-full px-2 py-0.5 text-[11px] font-bold tracking-wide ${
           planTier === "demo"
-            ? "bg-amber-500/20 text-amber-900 dark:text-amber-200"
+            ? "bg-primary/20 text-heading"
             : "bg-heading text-background"
         }`}
       >

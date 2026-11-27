@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { requireUser } from "@/lib/auth/session";
 import { NewWebEyetrackingStudyForm } from "@/tools/web-eyetracking/ui/new-study-form";
 
-export const metadata = { title: "Nuevo Eyetracking para Web" };
+export const metadata = { title: "Nuevo seguimiento ocular web" };
 
 export default async function NewWebEyetrackingStudyPage({
   params,
@@ -22,10 +22,10 @@ export default async function NewWebEyetrackingStudyPage({
     <div className="space-y-6">
       <div>
         <Breadcrumbs
-          items={newStudyCrumbs(id, project.name, "Eyetracking para Web")}
+          items={newStudyCrumbs(id, project.name, "Seguimiento ocular web")}
         />
         <h1 className="mt-1 text-3xl font-bold tracking-tight">
-          Nuevo Eyetracking para Web
+          Nuevo seguimiento ocular web
         </h1>
         <p className="mt-1 text-sm text-muted">
           Evalúa recorridos reales en un sitio web con snippet en el{" "}

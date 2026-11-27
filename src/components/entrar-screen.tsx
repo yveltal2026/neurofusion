@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import { Logo } from "@/components/brand/logo";
 import {
   requestPasswordReset,
   resendConfirmation,
@@ -153,61 +154,54 @@ export function EntrarScreen({
     <div
       ref={containerRef}
       onPointerMove={handlePointerMove}
-      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#070604] px-4 py-12 text-white"
+      className="bg-resplandor relative flex min-h-screen w-full items-center justify-center overflow-hidden px-4 py-12 text-foreground"
     >
-      {/* Resplandores ambientales base */}
+      {/* Resplandores ambientales base (escala cálida oficial) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,166,0,0.18)_0%,rgba(180,100,0,0.06)_42%,transparent_72%)] blur-2xl"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,176,0,0.18)_0%,rgba(255,106,0,0.06)_42%,transparent_72%)] blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(245,166,0,0.14)_0%,transparent_68%)] blur-2xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(255,176,0,0.14)_0%,transparent_68%)] blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-1/3 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(245,166,0,0.07)_0%,transparent_68%)] blur-2xl"
+        className="pointer-events-none absolute -left-32 top-1/3 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(255,106,0,0.08)_0%,transparent_68%)] blur-2xl"
       />
 
-      {/* Mapa de calor interactivo siguiendo el puntero detrás de la tarjeta */}
+      {/* Mapa de calor interactivo siguiendo el puntero detrás de la tarjeta (escala de calor Aesteros) */}
       <div
         ref={trailGlowRef}
         data-testid="heatmap-trail"
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 z-0 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(255,140,0,0.22)_0%,rgba(220,38,80,0.14)_36%,rgba(124,58,237,0.06)_58%,transparent_74%)] blur-3xl will-change-transform"
+        className="pointer-events-none absolute left-0 top-0 z-0 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(255,176,0,0.22)_0%,rgba(255,106,0,0.14)_38%,rgba(138,44,0,0.08)_60%,transparent_75%)] blur-3xl will-change-transform"
       />
       <div
         ref={primaryGlowRef}
         data-testid="heatmap-hotspot"
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 z-0 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(255,210,60,0.34)_0%,rgba(255,105,15,0.24)_32%,rgba(225,29,72,0.12)_56%,transparent_75%)] blur-2xl will-change-transform"
+        className="pointer-events-none absolute left-0 top-0 z-0 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(255,247,230,0.34)_0%,rgba(255,176,0,0.26)_32%,rgba(255,106,0,0.14)_56%,transparent_76%)] blur-2xl will-change-transform"
       />
 
       <div className="relative z-10 w-full max-w-[400px]">
         {/* Punto luminoso flotante superior izquierdo */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -left-10 -top-2 hidden h-1.5 w-1.5 rounded-full bg-[#ffb000] shadow-[0_0_12px_3px_rgba(255,176,0,0.75)] sm:block"
+          className="pointer-events-none absolute -left-10 -top-2 hidden h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_12px_3px_rgba(255,176,0,0.75)] sm:block"
         />
 
-        <div className="rounded-[24px] border border-white/[0.08] bg-[#110f0b]/85 p-8 shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-          {/* Logo Aesteros */}
-          <div className="flex items-center gap-2.5">
-            <span className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-3 w-3 rounded-full bg-white" />
-              <span className="h-3 w-3 rounded-full bg-[#ff9f0a] shadow-[0_0_14px_3px_rgba(255,159,10,0.65)]" />
-            </span>
-            <span className="text-[20px] font-semibold tracking-tight text-white">aesteros</span>
-          </div>
+        <div className="glass-panel rounded-panel p-8 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+          <Logo width={144} tone="deep" />
 
-          <h1 className="mt-5 text-[32px] font-bold leading-tight tracking-tight text-white">
+          <h1 className="mt-5 text-[32px] font-bold leading-tight tracking-tight text-heading">
             {isLogin ? "Entrar" : isSignup ? "Crear cuenta" : "Restablecer contraseña"}
           </h1>
 
           {errorMessage ? (
             <div
               role="alert"
-              className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200"
+              className="mt-4 rounded-xl border border-danger/35 bg-danger/10 px-3.5 py-2.5 text-xs text-danger"
             >
               {errorMessage}
             </div>
@@ -216,7 +210,7 @@ export function EntrarScreen({
           {statusMessage ? (
             <div
               role="status"
-              className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-200"
+              className="mt-4 rounded-xl border border-success/35 bg-success/10 px-3.5 py-2.5 text-xs text-success"
             >
               {statusMessage}
             </div>
@@ -226,14 +220,14 @@ export function EntrarScreen({
             <form
               action={resendAction}
               onSubmit={() => setSignupSource("resend")}
-              className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-white/75"
+              className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-border bg-surface-muted/40 px-3.5 py-2 text-xs text-muted"
             >
               <input type="hidden" name="email" value={email.trim()} />
               <span>¿No llegó el correo?</span>
               <button
                 type="submit"
                 disabled={resendPending}
-                className="cursor-pointer font-semibold text-[#ffb000] transition hover:text-[#ffbe2e] disabled:cursor-not-allowed disabled:opacity-60"
+                className="cursor-pointer font-semibold text-primary transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {resendPending ? "Reenviando…" : "Reenviar confirmación"}
               </button>
@@ -246,7 +240,7 @@ export function EntrarScreen({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="entrar-email"
-                    className="block text-xs font-medium text-white/85"
+                    className="block text-xs font-medium text-heading"
                   >
                     Correo institucional o de trabajo
                   </label>
@@ -259,12 +253,12 @@ export function EntrarScreen({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="nombre@institucion.com"
-                    className="h-11 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#ffb000]/75 focus:outline-none focus:ring-2 focus:ring-[#ffb000]/20"
+                    className="h-11 w-full rounded-xl border border-control bg-surface-muted/40 px-3.5 text-sm text-heading placeholder:text-muted/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="h-11 w-full cursor-pointer rounded-full bg-[#ffb000] text-sm font-semibold text-black transition hover:bg-[#ffbe2e]"
+                  className="h-11 w-full cursor-pointer rounded-full bg-primary text-sm font-semibold text-primary-foreground transition hover:brightness-95"
                 >
                   Continuar
                 </button>
@@ -274,12 +268,12 @@ export function EntrarScreen({
                 {next ? <input type="hidden" name="next" value={next} /> : null}
                 <input type="hidden" name="email" value={email} />
 
-                <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs">
-                  <span className="truncate text-white/80">{email}</span>
+                <div className="flex items-center justify-between rounded-xl border border-border bg-surface-muted/35 px-3.5 py-2 text-xs">
+                  <span className="truncate text-heading">{email}</span>
                   <button
                     type="button"
                     onClick={() => setStep("email")}
-                    className="ml-2 shrink-0 cursor-pointer font-medium text-[#ffb000] hover:underline"
+                    className="ml-2 shrink-0 cursor-pointer font-medium text-primary hover:underline"
                   >
                     Cambiar
                   </button>
@@ -289,14 +283,14 @@ export function EntrarScreen({
                   <div className="flex items-center justify-between">
                     <label
                       htmlFor="entrar-password"
-                      className="block text-xs font-medium text-white/85"
+                      className="block text-xs font-medium text-heading"
                     >
                       Contraseña
                     </label>
                     <button
                       type="button"
                       onClick={() => switchMode("reset")}
-                      className="cursor-pointer text-xs font-medium text-[#ffb000] hover:underline"
+                      className="cursor-pointer text-xs font-medium text-primary hover:underline"
                     >
                       ¿Olvidaste tu contraseña?
                     </button>
@@ -310,14 +304,14 @@ export function EntrarScreen({
                     autoFocus
                     autoComplete="current-password"
                     placeholder="••••••••"
-                    className="h-11 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#ffb000]/75 focus:outline-none focus:ring-2 focus:ring-[#ffb000]/20"
+                    className="h-11 w-full rounded-xl border border-control bg-surface-muted/40 px-3.5 text-sm text-heading placeholder:text-muted/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={pending}
-                  className="h-11 w-full cursor-pointer rounded-full bg-[#ffb000] text-sm font-semibold text-black transition hover:bg-[#ffbe2e] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="h-11 w-full cursor-pointer rounded-full bg-primary text-sm font-semibold text-primary-foreground transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {pending ? "Entrando…" : "Entrar"}
                 </button>
@@ -330,14 +324,14 @@ export function EntrarScreen({
               onSubmit={() => setSignupSource("signup")}
               className="mt-5 space-y-3.5"
             >
-              <p className="rounded-xl border border-[#ffb000]/25 bg-[#ffb000]/10 px-3 py-2 text-xs text-[#ffd275]">
+              <p className="rounded-xl border border-primary/30 bg-primary/10 px-3 py-2 text-xs text-accent-ink">
                 Cuenta DEMO gratuita: incluye 30 créditos iniciales (+30 al completar tu bienvenida).
               </p>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="signup-name"
-                  className="block text-xs font-medium text-white/85"
+                  className="block text-xs font-medium text-heading"
                 >
                   Nombre completo
                 </label>
@@ -347,14 +341,14 @@ export function EntrarScreen({
                   type="text"
                   autoComplete="name"
                   placeholder="Tu nombre"
-                  className="h-11 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#ffb000]/75 focus:outline-none focus:ring-2 focus:ring-[#ffb000]/20"
+                  className="h-11 w-full rounded-xl border border-control bg-surface-muted/40 px-3.5 text-sm text-heading placeholder:text-muted/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="signup-audience"
-                  className="block text-xs font-medium text-white/85"
+                  className="block text-xs font-medium text-heading"
                 >
                   ¿Qué perfil te describe mejor?
                 </label>
@@ -364,7 +358,7 @@ export function EntrarScreen({
                   required
                   value={audienceSegment}
                   onChange={(e) => setAudienceSegment(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-white/15 bg-[#17140f] px-3.5 text-sm text-white focus:border-[#ffb000]/75 focus:outline-none focus:ring-2 focus:ring-[#ffb000]/20"
+                  className="h-11 w-full rounded-xl border border-control bg-surface px-3.5 text-sm text-heading focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
                 >
                   <option value="" disabled>
                     Selecciona una opción…
@@ -376,7 +370,7 @@ export function EntrarScreen({
                   ))}
                 </select>
                 {audienceSegment ? (
-                  <p className="text-[11px] text-white/55">
+                  <p className="text-[11px] text-muted">
                     {AUDIENCE_OPTIONS.find((o) => o.value === audienceSegment)?.hint}
                   </p>
                 ) : null}
@@ -386,7 +380,7 @@ export function EntrarScreen({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="signup-audience-other"
-                    className="block text-xs font-medium text-white/85"
+                    className="block text-xs font-medium text-heading"
                   >
                     Cuéntanos cuál es tu perfil (opcional)
                   </label>
@@ -396,7 +390,7 @@ export function EntrarScreen({
                     type="text"
                     maxLength={120}
                     placeholder="Ej. UX Researcher freelance, startup..."
-                    className="h-11 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#ffb000]/75 focus:outline-none focus:ring-2 focus:ring-[#ffb000]/20"
+                    className="h-11 w-full rounded-xl border border-control bg-surface-muted/40 px-3.5 text-sm text-heading placeholder:text-muted/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
                   />
                 </div>
               ) : null}
@@ -404,7 +398,7 @@ export function EntrarScreen({
               <div className="space-y-1.5">
                 <label
                   htmlFor="signup-organization"
-                  className="block text-xs font-medium text-white/85"
+                  className="block text-xs font-medium text-heading"
                 >
                   Empresa, agencia o institución (opcional)
                 </label>
@@ -415,14 +409,14 @@ export function EntrarScreen({
                   maxLength={120}
                   autoComplete="organization"
                   placeholder="Ej. Universidad, marca o consultora"
-                  className="h-11 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#ffb000]/75 focus:outline-none focus:ring-2 focus:ring-[#ffb000]/20"
+                  className="h-11 w-full rounded-xl border border-control bg-surface-muted/40 px-3.5 text-sm text-heading placeholder:text-muted/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="signup-email"
-                  className="block text-xs font-medium text-white/85"
+                  className="block text-xs font-medium text-heading"
                 >
                   Correo institucional o de trabajo
                 </label>
@@ -435,14 +429,14 @@ export function EntrarScreen({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nombre@institucion.com"
-                  className="h-11 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#ffb000]/75 focus:outline-none focus:ring-2 focus:ring-[#ffb000]/20"
+                  className="h-11 w-full rounded-xl border border-control bg-surface-muted/40 px-3.5 text-sm text-heading placeholder:text-muted/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="signup-password"
-                  className="block text-xs font-medium text-white/85"
+                  className="block text-xs font-medium text-heading"
                 >
                   Contraseña
                 </label>
@@ -454,27 +448,27 @@ export function EntrarScreen({
                   minLength={8}
                   autoComplete="new-password"
                   placeholder="Mínimo 8 caracteres"
-                  className="h-11 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#ffb000]/75 focus:outline-none focus:ring-2 focus:ring-[#ffb000]/20"
+                  className="h-11 w-full rounded-xl border border-control bg-surface-muted/40 px-3.5 text-sm text-heading placeholder:text-muted/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={pending}
-                className="mt-1 h-11 w-full cursor-pointer rounded-full bg-[#ffb000] text-sm font-semibold text-black transition hover:bg-[#ffbe2e] disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-1 h-11 w-full cursor-pointer rounded-full bg-primary text-sm font-semibold text-primary-foreground transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {pending ? "Creando cuenta…" : "Crear cuenta DEMO"}
               </button>
             </form>
           ) : (
             <form key="reset-form" action={resetAction} className="mt-5 space-y-4">
-              <p className="text-xs leading-relaxed text-white/65">
+              <p className="text-xs leading-relaxed text-muted">
                 Ingresa tu correo y te enviaremos un enlace para crear una contraseña nueva.
               </p>
               <div className="space-y-1.5">
                 <label
                   htmlFor="reset-email"
-                  className="block text-xs font-medium text-white/85"
+                  className="block text-xs font-medium text-heading"
                 >
                   Correo institucional o de trabajo
                 </label>
@@ -487,14 +481,14 @@ export function EntrarScreen({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nombre@institucion.com"
-                  className="h-11 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#ffb000]/75 focus:outline-none focus:ring-2 focus:ring-[#ffb000]/20"
+                  className="h-11 w-full rounded-xl border border-control bg-surface-muted/40 px-3.5 text-sm text-heading placeholder:text-muted/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={pending}
-                className="h-11 w-full cursor-pointer rounded-full bg-[#ffb000] text-sm font-semibold text-black transition hover:bg-[#ffbe2e] disabled:cursor-not-allowed disabled:opacity-60"
+                className="h-11 w-full cursor-pointer rounded-full bg-primary text-sm font-semibold text-primary-foreground transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {pending ? "Enviando…" : "Enviar enlace de recuperación"}
               </button>
@@ -508,7 +502,7 @@ export function EntrarScreen({
                 <button
                   type="button"
                   onClick={() => switchMode("signup")}
-                  className="h-10 w-full cursor-pointer rounded-full border border-white/25 bg-transparent text-sm font-medium text-white transition hover:border-white/50 hover:bg-white/[0.06]"
+                  className="h-10 w-full cursor-pointer rounded-full border border-border bg-transparent text-sm font-medium text-heading transition hover:border-control hover:bg-surface-muted/40"
                 >
                   Crear nuevo usuario
                 </button>
@@ -516,7 +510,7 @@ export function EntrarScreen({
                   <button
                     type="button"
                     onClick={() => switchMode("reset")}
-                    className="block w-full cursor-pointer pt-1 text-center text-xs font-medium text-white/65 transition hover:text-[#ffb000]"
+                    className="block w-full cursor-pointer pt-1 text-center text-xs font-medium text-muted transition hover:text-primary"
                   >
                     ¿Olvidaste tu contraseña?
                   </button>
@@ -526,7 +520,7 @@ export function EntrarScreen({
               <button
                 type="button"
                 onClick={() => switchMode("login")}
-                className="h-10 w-full cursor-pointer rounded-full border border-white/25 bg-transparent text-sm font-medium text-white transition hover:border-white/50 hover:bg-white/[0.06]"
+                className="h-10 w-full cursor-pointer rounded-full border border-border bg-transparent text-sm font-medium text-heading transition hover:border-control hover:bg-surface-muted/40"
               >
                 {isReset ? "Volver a entrar" : "Ya tengo cuenta · Entrar"}
               </button>

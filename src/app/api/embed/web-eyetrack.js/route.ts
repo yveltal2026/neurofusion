@@ -91,7 +91,7 @@ const EMBED_SCRIPT = `(function () {
     var bar = document.createElement("div");
     bar.id = "aesteros-we-bar";
     bar.style.cssText =
-      "position:fixed;bottom:16px;right:16px;z-index:2147483647;max-width:360px;background:#111827;color:#f9fafb;padding:14px 16px;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.28);font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.45;";
+      "position:fixed;bottom:16px;right:16px;z-index:2147483647;max-width:360px;background:#0b0907;color:#fff7e6;border:1px solid rgba(255,176,0,0.35);padding:14px 16px;border-radius:16px;box-shadow:0 12px 32px rgba(11,9,7,.36);font-family:'Archivo',system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.45;";
 
     var header = document.createElement("div");
     header.style.cssText = "font-size:11px;opacity:.75;margin-bottom:4px;font-weight:600;";
@@ -104,7 +104,7 @@ const EMBED_SCRIPT = `(function () {
     var btn = document.createElement("button");
     btn.type = "button";
     btn.style.cssText =
-      "background:#f59e0b;color:#111827;border:none;border-radius:8px;padding:7px 12px;font-weight:600;font-size:12px;cursor:pointer;";
+      "background:#ffb000;color:#0b0907;border:none;border-radius:999px;padding:7px 14px;font-weight:700;font-size:12px;font-family:'Archivo',system-ui,sans-serif;cursor:pointer;";
     btn.textContent = state.stepIndex + 1 >= state.steps.length ? "Finalizar estudio" : "Siguiente paso";
     btn.onclick = function () {
       advanceStep("manual");

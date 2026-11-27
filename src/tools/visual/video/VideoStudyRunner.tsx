@@ -810,7 +810,7 @@ export function VideoStudyRunner({
           aria-label={`Punto de calibración ${calibIndex + 1}`}
           className={`fixed h-9 w-9 rounded-full border-2 border-white shadow-lg transition ${
             samplingDot
-              ? "scale-125 bg-amber-400"
+              ? "aesteros-halo-pulse scale-125 bg-primary"
               : "bg-primary hover:scale-110"
           }`}
         />
@@ -837,8 +837,8 @@ export function VideoStudyRunner({
             isDrift ? "video-drift-target" : "video-validation-target"
           }
           style={{ left: pt.x - 14, top: pt.y - 14 }}
-          className={`fixed h-7 w-7 rounded-full border-2 border-white shadow-lg ${
-            isDrift ? "bg-sky-500" : "bg-emerald-500"
+          className={`aesteros-halo-pulse fixed h-7 w-7 rounded-full border-2 border-white shadow-lg ${
+            isDrift ? "bg-info" : "bg-success"
           }`}
         />
       </div>

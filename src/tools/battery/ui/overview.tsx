@@ -105,7 +105,7 @@ export function BatteryOverview({
 
       <Panel className="space-y-3">
         <div>
-          <h2 className="text-xl font-semibold">Liga mágica</h2>
+          <h2 className="text-xl font-semibold">Liga para participantes</h2>
           <p className="text-sm text-muted">
             Una sola liga para toda la batería. No requiere cuenta ni
             contraseña.

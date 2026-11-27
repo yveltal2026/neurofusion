@@ -292,7 +292,8 @@ export function EyeResults({
           : null}
         {view === "gaze"
           ? visible.map((p, i) => {
-              const color = `hsl(${(i * 137.5) % 360} 85% 50%)`;
+              const CAT_COLORS = ["#14110c", "#ffb000", "#ff6a00", "#5c564b", "#d64b00", "#b59a6a"] as const;
+              const color = CAT_COLORS[i % CAT_COLORS.length];
               return (
                 <g key={p.sessionId}>
                   {p.metrics.transitions.map((t) => {
@@ -525,16 +526,19 @@ export function EyeResults({
           )}
           {view === "gaze" && visible.length ? (
             <ul className="flex flex-wrap gap-2" aria-label="Leyenda de participantes en recorrido">
-              {visible.map((p, idx) => (
+              {visible.map((p, idx) => {
+                const CAT_COLORS = ["#14110c", "#ffb000", "#ff6a00", "#5c564b", "#d64b00", "#b59a6a"] as const;
+                return (
                 <li key={p.sessionId} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-xs text-heading">
                   <span
                     aria-hidden="true"
                     className="size-2.5 rounded-full"
-                    style={{ backgroundColor: `hsl(${(idx * 137.5) % 360}, 75%, 52%)` }}
+                    style={{ backgroundColor: CAT_COLORS[idx % CAT_COLORS.length] }}
                   />
                   <span>{p.participant}</span>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           ) : null}
 

@@ -134,6 +134,7 @@ export default async function ProjectPage({
         ) : studyList.length === 0 ? (
           <EmptyState
             icon="layers"
+            illustration="vacio"
             title="Este proyecto aún no tiene estudios"
             headingLevel="h3"
             action={
@@ -143,7 +144,7 @@ export default async function ProjectPage({
               </Link>
             }
           >
-            Elige una herramienta (IAT, encuesta, SEO o análisis visual) y arma tu primer estudio.
+            Elige una herramienta y arma tu primer estudio.
           </EmptyState>
         ) : (
           <StudyGallery studies={studyList} />
@@ -166,6 +167,7 @@ export default async function ProjectPage({
           ) : (batteries ?? []).length === 0 ? (
             <EmptyState
               icon="layers"
+              illustration="mod-baterias"
               title="Este proyecto aún no tiene baterías"
               headingLevel="h3"
               action={

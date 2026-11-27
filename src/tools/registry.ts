@@ -40,9 +40,9 @@ export const TOOLS: ToolDefinition[] = [
   {
     type: "iat",
     category: "association",
-    name: "Test de Asociación Implícita (IAT)",
+    name: "Asociación implícita",
     shortName: "IAT",
-    icon: "neuro",
+    icon: "iat",
     evidence: "measured",
     modality: "Liga para participantes",
     description:
@@ -54,7 +54,7 @@ export const TOOLS: ToolDefinition[] = [
     category: "digital",
     name: "Auditoría SEO",
     shortName: "SEO",
-    icon: "search",
+    icon: "seo",
     evidence: "modeled",
     modality: "Análisis inmediato",
     description:
@@ -64,9 +64,9 @@ export const TOOLS: ToolDefinition[] = [
   {
     type: "web_visual",
     category: "digital",
-    name: "Análisis de Imagen Web",
-    shortName: "Imagen Web",
-    icon: "eye",
+    name: "Recorrido web",
+    shortName: "Recorrido web",
+    icon: "vista",
     evidence: "estimated",
     modality: "Análisis inmediato",
     description:
@@ -76,9 +76,9 @@ export const TOOLS: ToolDefinition[] = [
   {
     type: "web_eyetracking",
     category: "digital",
-    name: "Eyetracking para Web",
-    shortName: "Eye Web",
-    icon: "eye",
+    name: "Seguimiento ocular web",
+    shortName: "Ocular web",
+    icon: "mirada",
     evidence: "measured",
     modality: "Requiere participantes y webcam",
     description:
@@ -90,7 +90,7 @@ export const TOOLS: ToolDefinition[] = [
     category: "attention",
     name: "Análisis visual con IA",
     shortName: "Visual",
-    icon: "eye",
+    icon: "vista",
     evidence: "estimated",
     modality: "Análisis inmediato",
     description:
@@ -102,7 +102,7 @@ export const TOOLS: ToolDefinition[] = [
     category: "perception",
     name: "Encuesta",
     shortName: "Encuesta",
-    icon: "survey",
+    icon: "encuesta",
     evidence: "measured",
     modality: "Liga para participantes",
     description:
@@ -112,9 +112,9 @@ export const TOOLS: ToolDefinition[] = [
   {
     type: "iat_variant",
     category: "association",
-    name: "Variantes del IAT (SC-IAT, Go/No-Go, priming)",
-    shortName: "Variantes IAT",
-    icon: "bolt",
+    name: "Variantes implícitas",
+    shortName: "Variantes",
+    icon: "reaccion",
     evidence: "measured",
     modality: "Liga para participantes",
     description:
@@ -124,9 +124,9 @@ export const TOOLS: ToolDefinition[] = [
   {
     type: "eyetracking",
     category: "attention",
-    name: "Eye tracking con webcam",
-    shortName: "Eye tracking",
-    icon: "eye",
+    name: "Seguimiento ocular",
+    shortName: "Ocular",
+    icon: "mirada",
     evidence: "measured",
     modality: "Requiere participantes y webcam",
     description:

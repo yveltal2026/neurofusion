@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { Logo } from "@/components/brand/logo";
 import { confirmEmailToken, type AuthState } from "@/lib/auth/actions";
 
 const initialState: AuthState = {};
@@ -56,42 +57,36 @@ export function ConfirmTokenCard({
     type === "recovery" ? "Solicitar un nuevo enlace" : "Volver a entrar";
 
   return (
-    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#070604] px-4 py-12 text-white">
+    <div className="bg-resplandor relative flex min-h-screen w-full items-center justify-center overflow-hidden px-4 py-12 text-foreground">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,166,0,0.18)_0%,rgba(180,100,0,0.06)_42%,transparent_72%)] blur-2xl"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,176,0,0.18)_0%,rgba(255,106,0,0.06)_44%,transparent_72%)] blur-2xl"
       />
 
       <div className="relative z-10 w-full max-w-[400px]">
-        <div className="rounded-[24px] border border-white/[0.08] bg-[#110f0b]/85 p-8 shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-          <div className="flex items-center gap-2.5">
-            <span className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-3 w-3 rounded-full bg-white" />
-              <span className="h-3 w-3 rounded-full bg-[#ff9f0a] shadow-[0_0_14px_3px_rgba(255,159,10,0.65)]" />
-            </span>
-            <span className="text-[20px] font-semibold tracking-tight text-white">aesteros</span>
-          </div>
+        <div className="glass-panel rounded-panel p-8 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+          <Logo width={136} tone="deep" />
 
-          <h1 className="mt-5 text-[28px] font-bold leading-tight tracking-tight text-white">
+          <h1 className="mt-5 text-[28px] font-bold leading-tight tracking-tight text-heading">
             {copy.title}
           </h1>
 
           {!valid ? (
             <div
               role="alert"
-              className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200"
+              className="mt-4 rounded-xl border border-danger/35 bg-danger/10 px-3.5 py-2.5 text-xs text-danger"
             >
               El enlace de verificación está incompleto o no es válido.
             </div>
           ) : state.error ? (
             <div
               role="alert"
-              className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200"
+              className="mt-4 rounded-xl border border-danger/35 bg-danger/10 px-3.5 py-2.5 text-xs text-danger"
             >
               {state.error}
             </div>
           ) : (
-            <p className="mt-3 text-sm leading-relaxed text-white/70">{copy.description}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">{copy.description}</p>
           )}
 
           {valid && !state.error ? (
@@ -102,7 +97,7 @@ export function ConfirmTokenCard({
               <button
                 type="submit"
                 disabled={pending}
-                className="h-11 w-full cursor-pointer rounded-full bg-[#ffb000] text-sm font-semibold text-black transition hover:bg-[#ffbe2e] disabled:cursor-not-allowed disabled:opacity-60"
+                className="h-11 w-full cursor-pointer rounded-full bg-primary text-sm font-semibold text-primary-foreground transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {pending ? copy.pending : copy.button}
               </button>
@@ -112,7 +107,7 @@ export function ConfirmTokenCard({
           <div className="mt-4">
             <Link
               href={fallbackHref}
-              className="flex h-10 w-full items-center justify-center rounded-full border border-white/25 bg-transparent text-sm font-medium text-white transition hover:border-white/50 hover:bg-white/[0.06]"
+              className="flex h-10 w-full items-center justify-center rounded-full border border-border bg-transparent text-sm font-medium text-heading transition hover:border-control hover:bg-surface-muted/40"
             >
               {fallbackLabel}
             </Link>

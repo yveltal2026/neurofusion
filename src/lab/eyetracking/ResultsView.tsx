@@ -1,5 +1,6 @@
 import { Alert } from "@/components/ui/alert";
 import { Card } from "@/components/ui/card";
+import { EvidenceBadge } from "@/components/ui/evidence-badge";
 import type { ExportedSession } from "./session";
 
 function fmt(v: number | null, digits = 1): string {
@@ -54,6 +55,10 @@ export function ResultsView({ session }: { session: ExportedSession }) {
   const { summary, verdict, validation } = session;
   return (
     <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <EvidenceBadge kind="measured" />
+        <span className="text-xs text-muted">Medición directa de webcam · {session.device}</span>
+      </div>
       {session.driftChecks?.length ? (
         <Card className="space-y-2">
           <h2 className="text-xl font-semibold">Controles de deriva</h2>
