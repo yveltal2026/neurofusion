@@ -1,3 +1,4 @@
+import { Icon } from "@/components/brand/icon";
 import { Block } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { CRITERIA_LABEL, type PieceAiResult } from "../analysis/piece";
@@ -31,9 +32,11 @@ function SectionHeading({ title, hint }: { title: string; hint?: string }) {
 
 function Chevron() {
   return (
-    <svg viewBox="0 0 20 20" aria-hidden="true" className="size-4 shrink-0 text-muted transition-transform group-open:rotate-180 motion-reduce:transition-none">
-      <path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <Icon
+      name="chevron"
+      ink="tinta"
+      className="size-4 shrink-0 text-muted transition-transform group-open:rotate-180 motion-reduce:transition-none"
+    />
   );
 }
 

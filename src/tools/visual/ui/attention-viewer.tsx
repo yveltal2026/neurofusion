@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
+import { Icon } from "@/components/brand/icon";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { EvidenceBadge } from "@/components/ui/evidence-badge";
 import { saveAois } from "../actions";
 import { AOI_KIND_LABEL, AOI_KINDS, attentionField, coldZones, focalPoint, gazePath, heatColor, LOW_ATTENTION, outsidePath, type Aoi, type AoiKind, type ColdZone } from "../engine/aoi";
 
@@ -12,7 +14,7 @@ export type ViewMode = "original" | "heatmap" | "gaze" | "blind" | "boxes";
 const MODES: { id: ViewMode; label: string }[] = [
   { id: "original", label: "Original" },
   { id: "heatmap", label: "Mapa de atención" },
-  { id: "gaze", label: "Recorrido" },
+  { id: "gaze", label: "Primer vistazo" },
   { id: "blind", label: "Zonas ciegas" },
   { id: "boxes", label: "Áreas de interés" },
 ];
@@ -82,20 +84,20 @@ function draw(ctx: CanvasRenderingContext2D, mode: ViewMode, aois: Aoi[], select
       return [fx * W, fy * H, (14 + 22 * a.attention) * s] as const;
     });
     ctx.lineWidth = 3 * s;
-    ctx.strokeStyle = "rgba(0,114,178,0.85)";
+    ctx.strokeStyle = "rgba(20,17,12,0.88)";
     ctx.beginPath();
     pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
     ctx.stroke();
     pts.forEach(([x, y, r], i) => {
-      ctx.fillStyle = "rgba(0,114,178,0.55)";
-      ctx.strokeStyle = "#fff";
+      ctx.fillStyle = "rgba(255,176,0,0.85)";
+      ctx.strokeStyle = "#14110c";
       ctx.lineWidth = 2 * s;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = "#fff";
-      ctx.font = `700 ${Math.round(15 * s)}px system-ui, sans-serif`;
+      ctx.fillStyle = "#14110c";
+      ctx.font = `700 ${Math.round(15 * s)}px "Archivo", system-ui, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(String(i + 1), x, y);
@@ -454,6 +456,7 @@ export function AttentionViewer({
           </div>
 
           <div className="flex items-center gap-2">
+            <EvidenceBadge kind="estimated" />
             <Button
               type="button"
               variant="secondary"
@@ -462,9 +465,7 @@ export function AttentionViewer({
               title="Ver a pantalla completa"
               aria-label="Pantalla completa"
             >
-              <svg aria-hidden="true" className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
-              </svg>
+              <Icon name="vista" className="size-3.5" ink="tinta" />
               <span>Pantalla completa</span>
             </Button>
             <Button
@@ -475,11 +476,7 @@ export function AttentionViewer({
               title="Descargar imagen en PNG"
               aria-label="Descargar PNG"
             >
-              <svg aria-hidden="true" className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
+              <Icon name="descargar" className="size-3.5" ink="tinta" />
               <span>PNG</span>
             </Button>
           </div>
@@ -509,6 +506,21 @@ export function AttentionViewer({
             aria-label="Capa de análisis sobre la imagen"
           />
         </div>
+
+        {mode === "heatmap" ? (
+          <div className="mx-auto flex max-w-md items-center justify-between gap-3 text-[11px] text-muted">
+            <span>Menor atención</span>
+            <div
+              aria-hidden="true"
+              className="h-2.5 flex-1 rounded-full border border-border/60"
+              style={{
+                background:
+                  "linear-gradient(90deg, var(--aesteros-calor-1), var(--aesteros-calor-3), var(--aesteros-calor-5), var(--aesteros-calor-7), var(--aesteros-calor-8))",
+              }}
+            />
+            <span>Mayor foco (estimado)</span>
+          </div>
+        ) : null}
 
         {editable && mode === "boxes" ? (
           <div className="space-y-3 rounded-lg border border-border bg-surface p-4 text-sm">

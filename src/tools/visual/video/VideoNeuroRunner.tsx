@@ -314,11 +314,11 @@ export function VideoNeuroRunner({
         <div className="flex min-h-80 flex-col items-center justify-center rounded-xl bg-black text-white">
           <div
             aria-label="Cruz de fijación central"
-            className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border-2 border-amber-400/90 text-2xl font-bold text-amber-400"
+            className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border-2 border-primary/90 text-2xl font-bold text-primary"
           >
             +
           </div>
-          <p className="text-sm font-medium text-amber-400">
+          <p className="text-sm font-medium text-primary">
             Mantén la mirada en la cruz con el rostro relajado…
           </p>
           <p className="mt-1 text-xs text-white/70">

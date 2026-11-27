@@ -134,6 +134,7 @@ export default async function ProjectsPage({
       ) : (
         <EmptyState
           icon="folder"
+          illustration="mod-proyectos"
           title="Aún no tienes proyectos"
           action={
             canCreateMoreProjects ? (

@@ -26,7 +26,7 @@ describe("EntrarScreen", () => {
   it("muestra la pantalla principal de acceso sin menú inferior, sin sección de alumno y sin Google", () => {
     render(<EntrarScreen />);
 
-    expect(screen.getByText("aesteros")).toBeTruthy();
+    expect(screen.getByAltText("Aesteros")).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Entrar" })).toBeTruthy();
     expect(screen.getByLabelText("Correo institucional o de trabajo")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Continuar" })).toBeTruthy();
@@ -107,7 +107,7 @@ describe("EntrarScreen", () => {
     render(<EntrarScreen initialMode="signup" />);
 
     await user.selectOptions(screen.getByLabelText("¿Qué perfil te describe mejor?"), "researcher");
-    await user.type(screen.getByLabelText("Correo institucional o de trabajo"), "cristian@frsko.com");
+    await user.type(screen.getByLabelText("Correo institucional o de trabajo"), "cristian@aesteros.com");
     await user.type(screen.getByLabelText("Contraseña"), "Password123!");
     await user.click(screen.getByRole("button", { name: "Crear cuenta DEMO" }));
 

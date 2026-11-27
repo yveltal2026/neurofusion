@@ -5,6 +5,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Block } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { EvidenceBadge } from "@/components/ui/evidence-badge";
 import { requireUser } from "@/lib/auth/session";
 import type { FrictionRatingRow, IfdMeasurementRow } from "@/lib/db/types";
 import { createRemeasurement } from "@/tools/visual/actions";
@@ -86,10 +87,13 @@ export default async function ResultsPage({ params }: PageProps<"/studies/[id]/r
       {latest.length ? (
         <>
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold">Última medición · {new Date(latest[0].created_at).toLocaleString("es-MX")}</h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-xl font-semibold">Última medición · {new Date(latest[0].created_at).toLocaleString("es-MX")}</h2>
+              <EvidenceBadge kind="modeled" />
+            </div>
             <div className="overflow-x-auto rounded-lg border border-border">
               <table className="w-full text-left text-sm">
-                <thead className="bg-neuro-wash text-xs font-semibold text-muted">
+                <thead className="bg-surface-muted/60 text-xs font-semibold text-muted">
                   <tr>
                     <th className="px-3 py-2">#</th>
                     <th className="px-3 py-2">Sitio</th>

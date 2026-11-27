@@ -1,19 +1,36 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useId, useState } from "react";
+import { useActionState, useEffect, useId, useState, useSyncExternalStore } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { useWorkspaceThemeControls } from "@/components/workspace-appearance";
 import { changeAccountPassword, type AuthState } from "@/lib/auth/actions";
+import {
+  isUiSoundEnabled,
+  playUiSound,
+  setUiSoundEnabled,
+  subscribeUiSound,
+} from "@/lib/brand-sound";
 import { WORKSPACE_THEME_OPTIONS } from "@/lib/workspace-theme";
 
 export function SettingsAppearancePanel() {
   const { theme, selectTheme } = useWorkspaceThemeControls();
+  const soundsOn = useSyncExternalStore(
+    subscribeUiSound,
+    isUiSoundEnabled,
+    () => false,
+  );
+
+  const toggleSounds = () => {
+    const next = !soundsOn;
+    setUiSoundEnabled(next);
+    if (next) playUiSound("ui-confirmar");
+  };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div
         role="group"
         aria-label="Apariencia de la plataforma"
@@ -26,17 +43,20 @@ export function SettingsAppearancePanel() {
               key={option.value}
               type="button"
               aria-pressed={active}
-              onClick={() => selectTheme(option.value)}
+              onClick={() => {
+                selectTheme(option.value);
+                playUiSound("ui-toque");
+              }}
               className={`flex flex-col items-start gap-1 rounded-lg border p-3.5 text-left transition-[border-color,background-color,transform] duration-[var(--duracion-micro)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 ${
                 active
-                  ? "border-accent-ink bg-neuro-tint/70 text-heading"
+                  ? "border-primary bg-primary/15 text-heading"
                   : "border-border bg-background/60 text-muted hover:border-control hover:text-heading"
               }`}
             >
               <span className="flex w-full items-center justify-between gap-2 text-sm font-bold text-heading">
                 <span>{option.label}</span>
                 {active ? (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-accent-ink/30 bg-surface px-2 py-0.5 text-xs font-semibold text-accent-ink">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-surface px-2 py-0.5 text-xs font-semibold text-heading">
                     Activo
                   </span>
                 ) : null}
@@ -45,6 +65,30 @@ export function SettingsAppearancePanel() {
             </button>
           );
         })}
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-background/60 p-3.5">
+        <div>
+          <p className="text-sm font-semibold text-heading">
+            Sonidos sutiles de interfaz
+          </p>
+          <p className="text-xs text-muted">
+            Opcional para tu panel de trabajo. Siempre desactivado en vistas para participantes.
+          </p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={soundsOn}
+          onClick={toggleSounds}
+          className={`inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink ${
+            soundsOn
+              ? "border-primary bg-primary text-primary-foreground"
+              : "border-border bg-surface text-muted hover:text-heading"
+          }`}
+        >
+          <span>{soundsOn ? "Activados" : "Desactivados"}</span>
+        </button>
       </div>
     </div>
   );

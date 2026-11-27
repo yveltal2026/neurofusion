@@ -11,9 +11,9 @@ import { TOOL_CATEGORIES, TOOLS, type ToolType } from "@/tools/registry";
 export const metadata = { title: "Nuevo estudio" };
 
 const ILLUSTRATIONS = {
-  eyetracking: "ocular", visual: "atencion", web_visual: "atencion", web_eyetracking: "ocular", iat: "asociacion",
+  eyetracking: "ocular", visual: "atencion", web_visual: "recorrido-web", web_eyetracking: "recorrido-web", iat: "asociacion",
   iat_variant: "variantes", survey: "encuesta", seo: "seo",
-} as const satisfies Record<ToolType, string>;
+} as const satisfies Record<ToolType, import("@/components/brand/illustration").IllustrationName>;
 
 export default async function NewStudyPage({ params }: PageProps<"/projects/[id]/studies/new">) {
   const { id } = await params;

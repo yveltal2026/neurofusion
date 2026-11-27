@@ -37,7 +37,7 @@ import { assertPublicUrl, BlockedUrlError, type Lookup } from "./net-guard";
 import { targetForUrl, type PageTarget, type SeoConfig } from "./config";
 
 export const USER_AGENT =
-  "NeuroFusion-SEO-Audit/1.0 (+auditoría solicitada por el propietario del sitio)";
+  "Aesteros-SEO-Audit/1.0 (+auditoría solicitada por el propietario del sitio)";
 const MAX_BODY = 3 * 1024 * 1024;
 const MAX_REDIRECTS = 5;
 

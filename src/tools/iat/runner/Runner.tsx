@@ -294,7 +294,7 @@ export function Runner({ token, config, preview, embedded }: { token: string; co
         </Section>
         <Section title="Si te equivocas">
           <p className="text-base leading-relaxed">
-            Aparecerá una <span className="font-bold text-red-600">X</span> roja: responde con el otro lado para
+            Aparecerá una <span className="font-bold text-danger">X</span> roja: responde con el otro lado para
             corregir. Busca un lugar tranquilo; el estudio dura unos minutos y no se puede pausar.
           </p>
         </Section>
@@ -387,7 +387,7 @@ export function Runner({ token, config, preview, embedded }: { token: string; co
   return (
     <div style={theme} className="reaction-theme min-h-dvh bg-background text-foreground">
       {preview ? (
-        <div className="bg-amber-500/15 px-4 py-1.5 text-center text-xs text-amber-800 dark:text-amber-200">
+        <div className="bg-primary/15 px-4 py-1.5 text-center text-xs font-medium text-heading">
           Vista previa: no se guarda ningún dato.
         </div>
       ) : null}

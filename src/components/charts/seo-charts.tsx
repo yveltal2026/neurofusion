@@ -1,59 +1,91 @@
 "use client";
 
-import { scoreColor } from "./score-color";
-import { Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { AesterosChartPatterns, ChartFrame } from "./chart-frame";
 
-const AXIS = { fill: "currentColor", fontSize: 12 } as const;
-const tooltipStyle = { background: "var(--background)", border: "1px solid var(--border)", borderRadius: 6, fontSize: 12 };
-
-function Frame({ title, caption, height = 240, children }: { title: string; caption?: string; height?: number; children: React.ReactNode }) {
-  return (
-    <figure className="space-y-2 break-inside-avoid">
-      <figcaption>
-        <p className="text-base font-semibold text-heading">{title}</p>
-        {caption ? <p className="text-xs text-muted">{caption}</p> : null}
-      </figcaption>
-      <div className="text-muted" style={{ height }}>
-        {children}
-      </div>
-    </figure>
-  );
-}
-
+const AXIS = { fontSize: 12, fill: "var(--muted)" } as const;
+const GRID = { stroke: "var(--border)", strokeOpacity: 0.45, strokeDasharray: "3 3" } as const;
+const TIP = {
+  backgroundColor: "var(--surface)",
+  border: "1px solid var(--border)",
+  borderRadius: "10px",
+  color: "var(--foreground)",
+  fontSize: "12px",
+} as const;
 
 export function CategoryScoreChart({ rows }: { rows: { label: string; score: number }[] }) {
   return (
-    <Frame title="Puntuación por categoría" caption="0–100. Promedio ponderado de las reglas de cada categoría." height={Math.max(200, rows.length * 30 + 40)}>
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 32, left: 8, bottom: 4 }}>
-          <CartesianGrid stroke="currentColor" strokeOpacity={0.12} horizontal={false} />
-          <XAxis type="number" domain={[0, 100]} tick={AXIS} />
-          <YAxis type="category" dataKey="label" tick={AXIS} width={140} interval={0} />
-          <Tooltip contentStyle={tooltipStyle} />
-          <Bar dataKey="score" name="Puntuación" maxBarSize={22} radius={[0, 4, 4, 0]} isAnimationActive={false}>
-            <LabelList dataKey="score" position="right" fill="var(--foreground)" fontSize={12} />
-            {rows.map((r) => (
-              <Cell key={r.label} fill={scoreColor(r.score)} />
-            ))}
-          </Bar>
-        </BarChart>
-      </ResponsiveContainer>
-    </Frame>
+    <ChartFrame
+      title="Puntuación por categoría SEO"
+      evidence="modeled"
+      sampleLabel={`${rows.length} categorías`}
+      method="Heurística Aesteros 0–100 (contorno discontinuo = modelado)"
+      exportFilename="seo-categorias"
+    >
+      <div className="h-64 w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={rows} layout="vertical" margin={{ top: 8, right: 20, left: 8, bottom: 8 }}>
+            <AesterosChartPatterns idPrefix="seo-cat" />
+            <CartesianGrid {...GRID} horizontal={false} />
+            <XAxis type="number" domain={[0, 100]} tick={AXIS} />
+            <YAxis type="category" dataKey="label" width={130} tick={AXIS} />
+            <Tooltip contentStyle={TIP} formatter={(v) => [`${v ?? 0} / 100`, "Índice SEO"]} />
+            <Bar
+              dataKey="score"
+              fill="url(#aesteros-pattern-modeled)"
+              stroke="var(--chart-2)"
+              strokeWidth={1.5}
+              strokeDasharray="4 3"
+              radius={[0, 6, 6, 0]}
+              isAnimationActive={false}
+            />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+    </ChartFrame>
   );
 }
 
 export function ScoreTrendChart({ rows }: { rows: { label: string; score: number }[] }) {
   return (
-    <Frame title="Evolución de la puntuación" caption="Una barra por auditoría guardada en este estudio." height={200}>
-      <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={rows} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
-          <CartesianGrid stroke="currentColor" strokeOpacity={0.12} vertical={false} />
-          <XAxis dataKey="label" tick={AXIS} />
-          <YAxis domain={[0, 100]} tick={AXIS} />
-          <Tooltip contentStyle={tooltipStyle} />
-          <Line dataKey="score" name="Puntuación" stroke="var(--chart-1)" strokeWidth={2} dot={{ r: 4 }} isAnimationActive={false} />
-        </LineChart>
-      </ResponsiveContainer>
-    </Frame>
+    <ChartFrame
+      title="Evolución del índice SEO"
+      evidence="modeled"
+      sampleLabel={`${rows.length} auditorías`}
+      method="Índice heurístico histórico (línea discontinua = modelado)"
+      exportFilename="seo-tendencia"
+    >
+      <div className="h-56 w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={rows} margin={{ top: 10, right: 20, left: 0, bottom: 8 }}>
+            <AesterosChartPatterns idPrefix="seo-trend" />
+            <CartesianGrid {...GRID} />
+            <XAxis dataKey="label" tick={AXIS} />
+            <YAxis domain={[0, 100]} tick={AXIS} />
+            <Tooltip contentStyle={TIP} formatter={(v) => [`${v ?? 0} / 100`, "Índice SEO"]} />
+            <Line
+              type="monotone"
+              dataKey="score"
+              stroke="var(--chart-2)"
+              strokeWidth={2.2}
+              strokeDasharray="6 4"
+              dot={{ r: 4, fill: "var(--surface)", stroke: "var(--chart-2)", strokeWidth: 2 }}
+              activeDot={{ r: 5.5, fill: "var(--chart-2)" }}
+              isAnimationActive={false}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </ChartFrame>
   );
 }

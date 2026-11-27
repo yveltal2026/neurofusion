@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { IconName } from "@/components/brand/icon";
+import { BrandIllustration, type IllustrationName } from "@/components/brand/illustration";
 import { Logo } from "@/components/brand/logo";
 import { IconTile } from "@/components/ui/icon-tile";
 import { Tag } from "@/components/ui/tag";
@@ -14,7 +15,7 @@ import { Tag } from "@/components/ui/tag";
  * Los estudios de IAT (y sus variantes) tienen su propio corredor y no usan este kit.
  */
 
-/** Marco de pantalla: marca arriba, contenido centrado a una columna legible. */
+/** Marco de pantalla: símbolo discreto arriba, contenido centrado a una columna legible. */
 export function ParticipantScreen({
   children,
   width = "xl",
@@ -32,7 +33,7 @@ export function ParticipantScreen({
     <main className={`mx-auto flex min-h-dvh w-full flex-col px-6 pb-10 ${brand ? "pt-6" : "pt-10"} ${width === "3xl" ? "max-w-3xl" : "max-w-xl"}`}>
       {brand || aside ? (
         <div className="flex items-center justify-between pb-6">
-          {brand ? <Logo width={104} decorative /> : <span />}
+          {brand ? <Logo width={40} variant="ico" decorative /> : <span />}
           {aside ? <p className="font-display text-sm font-semibold text-muted">{aside}</p> : null}
         </div>
       ) : null}
@@ -138,8 +139,8 @@ export function Callout({
   children: ReactNode;
 }) {
   return (
-    <aside className="flex gap-4 rounded-lg bg-neuro/10 p-4">
-      <IconTile name={icon} size="md" className="bg-neuro/15" />
+    <aside className="flex gap-4 rounded-lg bg-primary/10 p-4">
+      <IconTile name={icon} size="md" className="bg-primary/15" />
       <div className="min-w-0 space-y-1">
         <p className="font-display text-base font-semibold text-heading">{title}</p>
         <div className="text-base leading-relaxed">{children}</div>
@@ -166,9 +167,10 @@ export function ConsentCheck({
   );
 }
 
-/** Pantalla de un solo mensaje (gracias, liga cerrada, error, guardando): icono, título y texto. */
+/** Pantalla de un solo mensaje (gracias, liga cerrada, error, guardando): ilustración o icono, título y texto. */
 export function StatusScreen({
   icon,
+  illustration,
   title,
   children,
   actions,
@@ -177,6 +179,7 @@ export function StatusScreen({
   brand = true,
 }: {
   icon: IconName;
+  illustration?: IllustrationName;
   title: string;
   children?: ReactNode;
   actions?: ReactNode;
@@ -187,7 +190,11 @@ export function StatusScreen({
   return (
     <ParticipantScreen brand={brand}>
       <div className="flex flex-col items-center gap-5 text-center" data-testid={testId} role={role}>
-        <IconTile name={icon} size="lg" className="size-20 p-4" />
+        {illustration ? (
+          <BrandIllustration name={illustration} className="w-40 shrink-0" />
+        ) : (
+          <IconTile name={icon} size="lg" className="size-20 p-4" />
+        )}
         <h1 className="text-3xl font-bold leading-tight text-balance">{title}</h1>
         {children ? <div className="max-w-md space-y-3 text-base leading-relaxed">{children}</div> : null}
         {actions ? <div className="flex flex-wrap justify-center gap-3 pt-2">{actions}</div> : null}
@@ -213,7 +220,7 @@ export function QuestionCard({ number, children }: { number?: number; children: 
       {number !== undefined ? (
         <span
           aria-hidden="true"
-          className="mb-3 inline-flex size-8 items-center justify-center rounded-full bg-neuro/15 font-display text-sm font-semibold text-neuro-ink"
+          className="mb-3 inline-flex size-8 items-center justify-center rounded-full bg-primary/15 font-display text-sm font-semibold text-accent-ink"
         >
           {number}
         </span>

@@ -13,7 +13,16 @@ const archivo = localFont({
 
 export const metadata: Metadata = {
   title: { default: "Aesteros · Estudios de neuromarketing", template: "%s · Aesteros" },
-  description: "Diseña, aplica y analiza estudios de mirada, asociación, percepción y rendimiento digital.",
+  description:
+    "Diseña, aplica y analiza estudios de seguimiento ocular, asociación implícita, percepción y diagnóstico digital.",
+  openGraph: {
+    title: "Aesteros · Estudios de neuromarketing",
+    description:
+      "Percepción, comparada. Diseña, aplica y analiza estudios con el margen de error a la vista.",
+    siteName: "Aesteros",
+    locale: "es_MX",
+    type: "website",
+  },
   icons: {
     icon: [
       { url: "/brand/aesteros/aesteros-favicon-claro.svg", type: "image/svg+xml" },
@@ -22,14 +31,25 @@ export const metadata: Metadata = {
         type: "image/svg+xml",
         media: "(prefers-color-scheme: dark)",
       },
+      { url: "/brand/aesteros/aesteros-favicon-claro-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/brand/aesteros/aesteros-favicon-claro-16.png", sizes: "16x16", type: "image/png" },
+      {
+        url: "/brand/aesteros/aesteros-favicon-oscuro-32.png",
+        sizes: "32x32",
+        type: "image/png",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+    apple: [
+      { url: "/brand/aesteros/aesteros-icono-claro-180.png", sizes: "180x180", type: "image/png" },
     ],
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFF7E6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0907" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0907" },
   ],
 };
 

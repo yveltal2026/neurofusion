@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Icon } from "@/components/brand/icon";
 import { Button } from "@/components/ui/button";
+import { playUiSound } from "@/lib/brand-sound";
 
 export function CopyLink({ url }: { url: string }) {
   const [copied, setCopied] = useState(false);
@@ -11,6 +12,7 @@ export function CopyLink({ url }: { url: string }) {
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
+      playUiSound("ui-confirmar");
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // Sin permiso de portapapeles: el usuario puede seleccionar el texto manualmente.
@@ -23,12 +25,12 @@ export function CopyLink({ url }: { url: string }) {
       <input
         readOnly
         value={url}
-        aria-label="Liga mágica del estudio"
+        aria-label="Liga para participantes del estudio"
         onFocus={(e) => e.currentTarget.select()}
         className="min-h-11 min-w-0 flex-1 rounded-md border border-control bg-background px-3 text-xs"
       />
       <Button type="button" variant="secondary" onClick={copy}>
-        <Icon name={copied ? "check" : "copy"} className="size-5" />
+        <Icon name={copied ? "check" : "liga"} ink="tinta" className="size-4" />
         {copied ? "¡Copiada!" : "Copiar"}
       </Button>
     </div>

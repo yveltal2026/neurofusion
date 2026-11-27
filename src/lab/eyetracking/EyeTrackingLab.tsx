@@ -1307,7 +1307,7 @@ export function EyeTrackingLab({ study }: { study?: EyeStudyMode }) {
             disabled={!dotActive}
             onClick={onCalibrationDot}
             className={`absolute size-14 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 transition-colors motion-reduce:transition-none ${
-              dotActive || dotSampling ? "border-heading bg-primary" : "border-border bg-transparent"
+              dotActive || dotSampling ? "aesteros-halo-pulse border-heading bg-primary" : "border-border bg-transparent"
             }`}
             style={{ left: calibPoints[calibIndex].x, top: calibPoints[calibIndex].y }}
           />
@@ -1348,7 +1348,7 @@ export function EyeTrackingLab({ study }: { study?: EyeStudyMode }) {
           <div
             aria-hidden="true"
             data-testid={stage === "drift" ? "drift-target" : "validation-target"}
-            className="pointer-events-none absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-heading bg-primary"
+            className="aesteros-halo-pulse pointer-events-none absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-heading bg-primary"
             style={{ left: valTargets[valIndex].x, top: valTargets[valIndex].y }}
           />
         </div>

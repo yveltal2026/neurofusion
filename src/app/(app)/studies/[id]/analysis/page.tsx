@@ -4,6 +4,7 @@ import { ConcordanceChart, DirectionChart, HistogramChart, MeanDChart } from "@/
 import { RunAnalysisForm } from "@/components/run-analysis-form";
 import { Alert } from "@/components/ui/alert";
 import { Breadcrumbs, projectCrumbs } from "@/components/ui/breadcrumbs";
+import { EvidenceBadge } from "@/components/ui/evidence-badge";
 import { Glossary } from "@/components/ui/glossary";
 import { NoticeList } from "@/components/ui/notice-list";
 import { requireUser } from "@/lib/auth/session";
@@ -179,7 +180,10 @@ export default async function AnalysisPage({ params, searchParams }: PageProps<"
       {aggregates.nWithUsableData > 0 ? (
         <>
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold">Estadísticos por dimensión</h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-xl font-semibold">Estadísticos por dimensión</h2>
+              <EvidenceBadge kind="measured" />
+            </div>
             <StatsTable dims={[...aggregates.dimensions, aggregates.overall]} config={config} />
             <Glossary
               terms={[
@@ -193,7 +197,10 @@ export default async function AnalysisPage({ params, searchParams }: PageProps<"
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold">Gráficas</h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-xl font-semibold">Gráficas</h2>
+              <EvidenceBadge kind="measured" />
+            </div>
             <div className="grid gap-4 lg:grid-cols-2">
               {meanRows.length ? <MeanDChart rows={meanRows} /> : null}
               {directionRows.length ? <DirectionChart rows={directionRows} labelA={config.conceptA.label} labelB={config.conceptB.label} /> : null}
@@ -220,7 +227,7 @@ export default async function AnalysisPage({ params, searchParams }: PageProps<"
 
       <section className="space-y-3">
         <div>
-          <h2 className="text-xl font-semibold">Conclusiones con IA</h2>
+          <h2 className="text-xl font-semibold">Resumen redactado por IA</h2>
           <p className="text-sm text-muted">
             La IA redacta la interpretación a partir de los estadísticos de arriba; nunca recibe respuestas individuales ni datos
             personales. Las cifras oficiales son las de las tablas y gráficas.

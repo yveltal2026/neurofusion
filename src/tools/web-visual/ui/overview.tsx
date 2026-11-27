@@ -4,6 +4,7 @@ import { StudyHeader } from "@/components/study-header";
 import { Alert } from "@/components/ui/alert";
 import { Block, Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { EvidenceBadge } from "@/components/ui/evidence-badge";
 import { SectionTitle } from "@/components/ui/section-title";
 import type { StudyRow } from "@/lib/db/types";
 import { createClient } from "@/lib/supabase/server";
@@ -112,9 +113,12 @@ export async function WebVisualOverview({
 
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <SectionTitle icon="eye">
-            Capturas cargadas ({assets.length})
-          </SectionTitle>
+          <div className="flex flex-wrap items-center gap-2">
+            <SectionTitle icon="vista">
+              Capturas cargadas ({assets.length})
+            </SectionTitle>
+            <EvidenceBadge kind="estimated" />
+          </div>
         </div>
 
         {assets.length === 0 ? (

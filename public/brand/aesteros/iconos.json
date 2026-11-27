@@ -1,0 +1,457 @@
+{
+ "iat": {
+  "nombre": "IAT y variantes",
+  "categoria": "estudios",
+  "etiquetas": [
+   "asociacion",
+   "implicito"
+  ]
+ },
+ "encuesta": {
+  "nombre": "Encuesta",
+  "categoria": "estudios",
+  "etiquetas": [
+   "cuestionario",
+   "preguntas"
+  ]
+ },
+ "mirada": {
+  "nombre": "Eye tracking",
+  "categoria": "estudios",
+  "etiquetas": [
+   "ojo",
+   "seguimiento"
+  ]
+ },
+ "vista": {
+  "nombre": "Análisis visual con IA",
+  "categoria": "estudios",
+  "etiquetas": [
+   "atencion",
+   "estimada",
+   "prediccion"
+  ]
+ },
+ "seo": {
+  "nombre": "Auditoría SEO",
+  "categoria": "estudios",
+  "etiquetas": [
+   "presencia",
+   "digital",
+   "buscador"
+  ]
+ },
+ "bateria": {
+  "nombre": "Batería de estudios",
+  "categoria": "estudios",
+  "etiquetas": [
+   "conjunto",
+   "varios"
+  ]
+ },
+ "comparar": {
+  "nombre": "Comparación A/B",
+  "categoria": "estudios",
+  "etiquetas": [
+   "ab",
+   "versiones",
+   "prueba"
+  ]
+ },
+ "vistazo": {
+  "nombre": "Primer vistazo",
+  "categoria": "estudios",
+  "etiquetas": [
+   "cinco",
+   "segundos",
+   "tiempo"
+  ]
+ },
+ "mapa-calor": {
+  "nombre": "Mapa de atención",
+  "categoria": "estudios",
+  "etiquetas": [
+   "calor",
+   "heatmap"
+  ]
+ },
+ "calibracion": {
+  "nombre": "Calibración",
+  "categoria": "estudios",
+  "etiquetas": [
+   "puntos",
+   "seguir"
+  ]
+ },
+ "camara": {
+  "nombre": "Cámara del participante",
+  "categoria": "estudios",
+  "etiquetas": [
+   "webcam",
+   "laptop"
+  ]
+ },
+ "estimulo": {
+  "nombre": "Estímulo de imagen",
+  "categoria": "estudios",
+  "etiquetas": [
+   "imagen",
+   "foto",
+   "anuncio"
+  ]
+ },
+ "video": {
+  "nombre": "Estímulo de video",
+  "categoria": "estudios",
+  "etiquetas": [
+   "video",
+   "anuncio"
+  ]
+ },
+ "reaccion": {
+  "nombre": "Tiempo de reacción",
+  "categoria": "estudios",
+  "etiquetas": [
+   "cronometro",
+   "velocidad"
+  ]
+ },
+ "biblioteca": {
+  "nombre": "Biblioteca",
+  "categoria": "estudios",
+  "etiquetas": [
+   "base",
+   "de",
+   "conocimiento",
+   "libros"
+  ]
+ },
+ "participante": {
+  "nombre": "Participante",
+  "categoria": "personas",
+  "etiquetas": [
+   "persona",
+   "usuario"
+  ]
+ },
+ "maestro": {
+  "nombre": "Maestro",
+  "categoria": "personas",
+  "etiquetas": [
+   "docente",
+   "profesor",
+   "clase"
+  ]
+ },
+ "alumno": {
+  "nombre": "Alumno",
+  "categoria": "personas",
+  "etiquetas": [
+   "estudiante",
+   "campus"
+  ]
+ },
+ "equipo": {
+  "nombre": "Equipo",
+  "categoria": "personas",
+  "etiquetas": [
+   "grupo",
+   "agencia"
+  ]
+ },
+ "cliente": {
+  "nombre": "Cliente",
+  "categoria": "personas",
+  "etiquetas": [
+   "empresa",
+   "marca",
+   "organizacion"
+  ]
+ },
+ "muestra": {
+  "nombre": "Muestra",
+  "categoria": "personas",
+  "etiquetas": [
+   "n",
+   "participantes",
+   "tamano"
+  ]
+ },
+ "cuenta": {
+  "nombre": "Cuenta",
+  "categoria": "personas",
+  "etiquetas": [
+   "perfil",
+   "usuario"
+  ]
+ },
+ "nuevo": {
+  "nombre": "Nuevo estudio",
+  "categoria": "flujo",
+  "etiquetas": [
+   "crear",
+   "agregar"
+  ]
+ },
+ "liga": {
+  "nombre": "Liga para participantes",
+  "categoria": "flujo",
+  "etiquetas": [
+   "link",
+   "enlace"
+  ]
+ },
+ "qr": {
+  "nombre": "Código QR",
+  "categoria": "flujo",
+  "etiquetas": [
+   "escanear",
+   "celular"
+  ]
+ },
+ "enviar": {
+  "nombre": "Enviar",
+  "categoria": "flujo",
+  "etiquetas": [
+   "mandar",
+   "invitar"
+  ]
+ },
+ "calendario": {
+  "nombre": "Programar",
+  "categoria": "flujo",
+  "etiquetas": [
+   "fecha",
+   "agenda"
+  ]
+ },
+ "en-curso": {
+  "nombre": "En curso",
+  "categoria": "flujo",
+  "etiquetas": [
+   "progreso",
+   "activo"
+  ]
+ },
+ "terminado": {
+  "nombre": "Terminado",
+  "categoria": "flujo",
+  "etiquetas": [
+   "listo",
+   "completo",
+   "hecho"
+  ]
+ },
+ "exportar": {
+  "nombre": "Exportar",
+  "categoria": "flujo",
+  "etiquetas": [
+   "subir",
+   "sacar"
+  ]
+ },
+ "descargar": {
+  "nombre": "Descargar",
+  "categoria": "flujo",
+  "etiquetas": [
+   "bajar",
+   "guardar"
+  ]
+ },
+ "compartir": {
+  "nombre": "Compartir",
+  "categoria": "flujo",
+  "etiquetas": [
+   "enviar",
+   "red"
+  ]
+ },
+ "duplicar": {
+  "nombre": "Duplicar",
+  "categoria": "flujo",
+  "etiquetas": [
+   "copiar"
+  ]
+ },
+ "editar": {
+  "nombre": "Editar",
+  "categoria": "flujo",
+  "etiquetas": [
+   "lapiz",
+   "cambiar"
+  ]
+ },
+ "borrar": {
+  "nombre": "Borrar",
+  "categoria": "flujo",
+  "etiquetas": [
+   "eliminar",
+   "basura"
+  ]
+ },
+ "filtrar": {
+  "nombre": "Filtrar",
+  "categoria": "flujo",
+  "etiquetas": [
+   "segmentar",
+   "embudo"
+  ]
+ },
+ "buscar": {
+  "nombre": "Buscar",
+  "categoria": "flujo",
+  "etiquetas": [
+   "lupa",
+   "encontrar"
+  ]
+ },
+ "ajustes": {
+  "nombre": "Ajustes",
+  "categoria": "flujo",
+  "etiquetas": [
+   "configuracion",
+   "preferencias"
+  ]
+ },
+ "barras": {
+  "nombre": "Gráfica de barras",
+  "categoria": "datos",
+  "etiquetas": [
+   "grafica",
+   "comparar"
+  ]
+ },
+ "linea": {
+  "nombre": "Tendencia",
+  "categoria": "datos",
+  "etiquetas": [
+   "linea",
+   "tiempo"
+  ]
+ },
+ "segmentos": {
+  "nombre": "Segmentos",
+  "categoria": "datos",
+  "etiquetas": [
+   "grupos",
+   "cruce",
+   "venn"
+  ]
+ },
+ "distribucion": {
+  "nombre": "Distribución",
+  "categoria": "datos",
+  "etiquetas": [
+   "promedio",
+   "campana"
+  ]
+ },
+ "confianza": {
+  "nombre": "Intervalo de confianza",
+  "categoria": "datos",
+  "etiquetas": [
+   "error",
+   "significancia"
+  ]
+ },
+ "informe": {
+  "nombre": "Informe",
+  "categoria": "datos",
+  "etiquetas": [
+   "reporte",
+   "resultados"
+  ]
+ },
+ "tabla": {
+  "nombre": "Tabla de datos",
+  "categoria": "datos",
+  "etiquetas": [
+   "hoja",
+   "celdas"
+  ]
+ },
+ "privacidad": {
+  "nombre": "Privacidad",
+  "categoria": "sistema",
+  "etiquetas": [
+   "seguridad",
+   "candado",
+   "datos"
+  ]
+ },
+ "consentimiento": {
+  "nombre": "Consentimiento",
+  "categoria": "sistema",
+  "etiquetas": [
+   "permiso",
+   "aviso",
+   "firma"
+  ]
+ },
+ "alerta": {
+  "nombre": "Aviso",
+  "categoria": "sistema",
+  "etiquetas": [
+   "advertencia",
+   "atencion"
+  ]
+ },
+ "info": {
+  "nombre": "Información",
+  "categoria": "sistema",
+  "etiquetas": [
+   "ayuda",
+   "dato"
+  ]
+ },
+ "ayuda": {
+  "nombre": "Ayuda",
+  "categoria": "sistema",
+  "etiquetas": [
+   "pregunta",
+   "soporte"
+  ]
+ },
+ "notificacion": {
+  "nombre": "Notificación",
+  "categoria": "sistema",
+  "etiquetas": [
+   "campana",
+   "avisos"
+  ]
+ },
+ "inicio": {
+  "nombre": "Inicio",
+  "categoria": "sistema",
+  "etiquetas": [
+   "casa",
+   "tablero"
+  ]
+ },
+ "salir": {
+  "nombre": "Cerrar sesión",
+  "categoria": "sistema",
+  "etiquetas": [
+   "salida",
+   "logout"
+  ]
+ },
+ "idioma": {
+  "nombre": "Idioma",
+  "categoria": "sistema",
+  "etiquetas": [
+   "lenguaje",
+   "traducir",
+   "global"
+  ]
+ },
+ "tema": {
+  "nombre": "Modo oscuro",
+  "categoria": "sistema",
+  "etiquetas": [
+   "claro",
+   "oscuro",
+   "apariencia"
+  ]
+ }
+}

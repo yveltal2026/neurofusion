@@ -2,8 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { BrandIllustration, type IllustrationName } from "@/components/brand/illustration";
 import { Button } from "@/components/ui/button";
 import { GUIDED_TOUR_STEPS } from "@/lib/onboarding/missions";
+
+const STEP_ILLUSTRATIONS: IllustrationName[] = [
+  "paso-pregunta",
+  "paso-prueba",
+  "paso-invita",
+  "paso-informe",
+];
 
 export function GuidedTourModal({
   open,
@@ -32,19 +40,20 @@ export function GuidedTourModal({
   if (!open) return null;
 
   const step = GUIDED_TOUR_STEPS[stepIdx] ?? GUIDED_TOUR_STEPS[0];
+  const stepIllustration = STEP_ILLUSTRATIONS[stepIdx % STEP_ILLUSTRATIONS.length];
   const isFirst = stepIdx === 0;
   const isLast = stepIdx === GUIDED_TOUR_STEPS.length - 1;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-deep/70 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="guided-tour-title"
     >
       <div className="w-full max-w-lg rounded-panel border border-border bg-surface p-6 shadow-2xl motion-reduce:transition-none">
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-300">
+          <span className="rounded-full border border-primary/35 bg-primary/15 px-3 py-1 text-xs font-semibold text-accent-ink">
             {step.badge}
           </span>
           <button
@@ -56,10 +65,17 @@ export function GuidedTourModal({
           </button>
         </div>
 
-        <h2 id="guided-tour-title" className="mt-4 text-xl font-bold text-heading">
-          {step.title}
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-body">{step.body}</p>
+        <div className="mt-4 flex items-center gap-4">
+          <span className="grid size-20 shrink-0 place-items-center rounded-xl border border-border/70 bg-surface-muted/50 p-1.5">
+            <BrandIllustration name={stepIllustration} className="block w-full" />
+          </span>
+          <div>
+            <h2 id="guided-tour-title" className="text-xl font-bold text-heading">
+              {step.title}
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-foreground">{step.body}</p>
+          </div>
+        </div>
 
         <p className="mt-4 rounded-xl border border-border bg-surface-muted/60 px-3.5 py-2.5 text-xs text-muted">
           {step.tip}
@@ -70,7 +86,7 @@ export function GuidedTourModal({
             <Link
               href={step.ctaHref}
               onClick={onClose}
-              className="inline-flex text-xs font-semibold text-accent-text hover:underline"
+              className="inline-flex text-xs font-semibold text-accent-ink hover:underline"
             >
               {step.ctaLabel} →
             </Link>

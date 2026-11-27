@@ -99,25 +99,6 @@ export function useWorkspaceThemeControls() {
 }
 
 
-function LogoutIcon({ className = "size-4" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.85}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-      <polyline points="16 17 21 12 16 7" />
-      <line x1="21" y1="12" x2="9" y2="12" />
-    </svg>
-  );
-}
-
 function AccountPopover({ onNavigate }: { onNavigate?: () => void }) {
   const { accountInfo, signOutAction } = useContext(WorkspaceControls);
   const [open, setOpen] = useState(false);
@@ -182,7 +163,7 @@ function AccountPopover({ onNavigate }: { onNavigate?: () => void }) {
                   type="submit"
                   className="flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 text-sm font-semibold text-danger transition-colors duration-[var(--duracion-micro)] hover:bg-danger/10 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
                 >
-                  <LogoutIcon className="size-4 shrink-0" />
+                  <Icon name="salir" ink="tinta" className="size-4 shrink-0" />
                   Cerrar sesión
                 </button>
               </form>
@@ -199,7 +180,7 @@ function AccountPopover({ onNavigate }: { onNavigate?: () => void }) {
         onClick={() => setOpen((prev) => !prev)}
         className="flex min-h-10 w-full items-center gap-2.5 rounded-lg px-1.5 py-1 text-left transition-colors duration-[var(--duracion-micro)] hover:bg-surface-muted active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
       >
-        <span className="grid size-7 shrink-0 place-items-center rounded-full border border-border bg-neuro-tint text-xs font-bold text-heading">
+        <span className="grid size-7 shrink-0 place-items-center rounded-full border border-border bg-primary/15 text-xs font-bold text-heading">
           {initial}
         </span>
         <span className="min-w-0 flex-1">

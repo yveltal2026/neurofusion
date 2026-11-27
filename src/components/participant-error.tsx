@@ -21,6 +21,7 @@ export function ParticipantError({
   return (
     <StatusScreen
       icon="alert"
+      illustration="error"
       title="No pudimos cargar esta página"
       role="alert"
       actions={

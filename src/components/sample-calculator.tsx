@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { BrandIllustration } from "@/components/brand/illustration";
 import { Icon } from "@/components/brand/icon";
 import { Card } from "@/components/ui/card";
+import { EvidenceBadge } from "@/components/ui/evidence-badge";
 import { Field, Input } from "@/components/ui/field";
 import { SectionTitle } from "@/components/ui/section-title";
 import {
@@ -21,8 +23,8 @@ const pct = (x: number) => `${(x * 100).toFixed(1).replace(/\.0$/, "")} %`;
 
 function Result({ value, unit, children }: { value: number | string; unit: string; children?: React.ReactNode }) {
   return (
-    <div className="rounded-lg bg-neuro/10 p-4">
-      <p className="font-display text-3xl font-bold leading-none text-neuro-deep tabular-nums">{value}</p>
+    <div className="rounded-lg bg-primary/15 p-4">
+      <p className="font-display text-3xl font-bold leading-none text-heading tabular-nums">{value}</p>
       <p className="mt-1 text-sm font-medium text-heading">{unit}</p>
       {children ? <p className="mt-2 text-sm text-foreground">{children}</p> : null}
     </div>
@@ -173,6 +175,59 @@ function GroupGuide() {
   );
 }
 
+function DetectableEffectCurve() {
+  const ns = [15, 25, 40, 60, 100, 150, 220, 320];
+  const points = ns.map((n) => {
+    const d = detectableEffectOneSample(n) ?? 1.2;
+    return { n, d: Math.min(1.4, d) };
+  });
+  const w = 360;
+  const h = 110;
+  const padX = 28;
+  const padY = 14;
+  const toX = (n: number) => padX + ((n - 15) / (320 - 15)) * (w - padX * 2);
+  const toY = (d: number) => h - padY - (d / 1.4) * (h - padY * 2);
+  const poly = points.map((p) => `${toX(p.n).toFixed(1)},${toY(p.d).toFixed(1)}`).join(" ");
+
+  return (
+    <Card className="lg:col-span-2">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <BrandIllustration name="mod-calculadora" className="size-12 shrink-0" />
+          <div>
+            <SectionTitle icon="confianza">Curva de efecto detectable (potencia 80 %)</SectionTitle>
+            <p className="text-xs text-muted">
+              A mayor número de participantes (<span className="font-mono">n</span>), menor tamaño del efecto (<span className="font-mono">d</span>) necesario para detectarlo.
+            </p>
+          </div>
+        </div>
+        <EvidenceBadge kind="modeled" />
+      </div>
+      <div className="mt-3 overflow-x-auto">
+        <svg viewBox={`0 0 ${w} ${h}`} className="h-28 w-full max-w-xl" role="img" aria-label="Curva modelada de efecto detectable según tamaño de muestra">
+          <line x1={padX} y1={h - padY} x2={w - padX} y2={h - padY} stroke="var(--border)" strokeWidth="1" />
+          <line x1={padX} y1={padY} x2={padX} y2={h - padY} stroke="var(--border)" strokeWidth="1" />
+          <polyline
+            fill="none"
+            stroke="var(--chart-2)"
+            strokeWidth="2.5"
+            strokeDasharray="6 4"
+            points={poly}
+          />
+          {points.map((p) => (
+            <g key={p.n}>
+              <circle cx={toX(p.n)} cy={toY(p.d)} r="3.5" fill="var(--surface)" stroke="var(--chart-2)" strokeWidth="2" />
+              <text x={toX(p.n)} y={h - 2} textAnchor="middle" fontSize="9" fill="var(--muted)">
+                {p.n}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+    </Card>
+  );
+}
+
 export function SampleCalculator() {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
@@ -180,13 +235,17 @@ export function SampleCalculator() {
       <AbPlanner />
       <SurveyPlanner />
       <GroupGuide />
-      <p className="flex items-start gap-2 text-xs text-muted lg:col-span-2">
-        <Icon name="alert" className="size-5" />
-        <span>
-          Guías de planeación con aproximación normal: suponen datos aproximadamente normales, una prueba principal y respuestas completas.
-          Ante duda, consulta a quien dirige la investigación.
-        </span>
-      </p>
+      <DetectableEffectCurve />
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/70 bg-surface/60 px-3.5 py-2.5 text-xs text-muted lg:col-span-2">
+        <div className="flex items-start gap-2">
+          <Icon name="alert" className="size-4 shrink-0 mt-0.5" ink="tinta" />
+          <span>
+            Guías de planeación con aproximación normal: suponen datos aproximadamente normales, una prueba principal y respuestas completas.
+            Ante duda, consulta a quien dirige la investigación.
+          </span>
+        </div>
+        <EvidenceBadge kind="modeled" />
+      </div>
     </div>
   );
 }

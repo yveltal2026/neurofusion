@@ -142,7 +142,7 @@ export function BlockRunner({
             </span>
           ) : null}
         </div>
-        <div role="alert" aria-live="assertive" className="h-20 text-7xl font-bold leading-none text-red-600" data-testid="error-mark">
+        <div role="alert" aria-live="assertive" className="h-20 text-7xl font-bold leading-none text-danger" data-testid="error-mark">
           {showError ? "X" : ""}
         </div>
       </div>

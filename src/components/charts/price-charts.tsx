@@ -1,65 +1,169 @@
 "use client";
 
-import { CartesianGrid, ComposedChart, Legend, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Bar,
+  CartesianGrid,
+  ComposedChart,
+  Legend,
+  Line,
+  LineChart,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import type { GgPoint, VwCurvePoint } from "@/tools/survey/engine/price";
+import { AesterosChartPatterns, ChartFrame } from "./chart-frame";
 
-const AXIS = { fill: "currentColor", fontSize: 12 } as const;
-const tooltipStyle = { background: "var(--background)", border: "1px solid var(--border)", borderRadius: 6, fontSize: 12 };
+const AXIS = { fontSize: 12, fill: "var(--muted)" } as const;
+const GRID = { stroke: "var(--border)", strokeOpacity: 0.45, strokeDasharray: "3 3" } as const;
+const TIP = {
+  backgroundColor: "var(--surface)",
+  border: "1px solid var(--border)",
+  borderRadius: "10px",
+  color: "var(--foreground)",
+  fontSize: "12px",
+} as const;
 
-function Frame({ title, caption, children }: { title: string; caption: string; children: React.ReactNode }) {
+/**
+ * Van Westendorp (regla §09): cuatro curvas diferenciadas por patrón de trazo + color Aesteros
+ * (sólida, trazo largo, punteada, trazo-punto) para ser legibles incluso en monocromo.
+ */
+export function VwChart({
+  curves,
+  optimal,
+  currency,
+}: {
+  curves: VwCurvePoint[];
+  optimal: number | null;
+  currency: string;
+}) {
   return (
-    <figure className="space-y-2 break-inside-avoid">
-      <figcaption>
-        <p className="text-base font-semibold text-heading">{title}</p>
-        <p className="text-xs text-muted">{caption}</p>
-      </figcaption>
-      <div className="text-muted" style={{ height: 280 }}>
-        {children}
+    <ChartFrame
+      title="Sensibilidad al precio (Van Westendorp)"
+      evidence="measured"
+      subtitle={`Precios en ${currency}`}
+      method="4 curvas con trazos distintos"
+      exportFilename="precio-van-westendorp"
+    >
+      <div className="h-72 w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={curves} margin={{ top: 10, right: 20, left: 0, bottom: 8 }}>
+            <AesterosChartPatterns idPrefix="vw" />
+            <CartesianGrid {...GRID} />
+            <XAxis dataKey="price" tick={AXIS} />
+            <YAxis domain={[0, 100]} unit=" %" tick={AXIS} />
+            <Tooltip contentStyle={TIP} formatter={(v) => [`${v ?? 0} %`]} />
+            <Legend wrapperStyle={{ fontSize: 12 }} />
+            {optimal !== null ? (
+              <ReferenceLine
+                x={optimal}
+                stroke="var(--chart-2)"
+                strokeWidth={2}
+                strokeDasharray="4 2"
+                label={{ value: `Óptimo ${optimal}`, fill: "var(--heading)", fontSize: 11 }}
+              />
+            ) : null}
+            <Line
+              type="monotone"
+              dataKey="tooCheap"
+              name="Muy barato"
+              stroke="var(--chart-4)"
+              strokeWidth={2}
+              dot={false}
+              isAnimationActive={false}
+            />
+            <Line
+              type="monotone"
+              dataKey="notCheap"
+              name="No es barato"
+              stroke="var(--chart-1)"
+              strokeWidth={2.2}
+              strokeDasharray="8 4"
+              dot={false}
+              isAnimationActive={false}
+            />
+            <Line
+              type="monotone"
+              dataKey="notExpensive"
+              name="No es caro"
+              stroke="var(--chart-2)"
+              strokeWidth={2.2}
+              strokeDasharray="3 3"
+              dot={false}
+              isAnimationActive={false}
+            />
+            <Line
+              type="monotone"
+              dataKey="tooExpensive"
+              name="Demasiado caro"
+              stroke="var(--chart-3)"
+              strokeWidth={2.2}
+              strokeDasharray="10 4 2 4"
+              dot={false}
+              isAnimationActive={false}
+            />
+          </LineChart>
+        </ResponsiveContainer>
       </div>
-    </figure>
+    </ChartFrame>
   );
 }
 
-const pct = (v: number) => `${Math.round(v * 100)} %`;
-
-/** Curvas de Van Westendorp. El color sigue a cada curva (posición fija); las cifras exactas van en la tabla de abajo. */
-export function VwChart({ curves, optimal, currency }: { curves: VwCurvePoint[]; optimal: number | null; currency: string }) {
-  return (
-    <Frame title="Curvas de sensibilidad al precio" caption={`Porcentaje de participantes según el precio (${currency}). Los cruces definen el rango aceptable.`}>
-      <ResponsiveContainer width="100%" height="100%">
-        <ComposedChart data={curves} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
-          <CartesianGrid stroke="currentColor" strokeOpacity={0.12} />
-          <XAxis dataKey="price" type="number" domain={["dataMin", "dataMax"]} tick={AXIS} />
-          <YAxis domain={[0, 1]} tickFormatter={pct} tick={AXIS} width={48} />
-          <Tooltip contentStyle={tooltipStyle} formatter={(v) => pct(Number(v))} labelFormatter={(l) => `${l} ${currency}`} />
-          <Legend wrapperStyle={{ fontSize: 12, color: "var(--foreground)" }} />
-          <Line type="stepAfter" dataKey="tooCheap" name="Muy barato" stroke="var(--chart-1)" strokeWidth={2} dot={false} isAnimationActive={false} />
-          <Line type="stepAfter" dataKey="notCheap" name="No es barato" stroke="var(--chart-3)" strokeWidth={2} dot={false} isAnimationActive={false} />
-          <Line type="stepAfter" dataKey="notExpensive" name="No es caro" stroke="var(--chart-4)" strokeWidth={2} dot={false} isAnimationActive={false} />
-          <Line type="stepAfter" dataKey="tooExpensive" name="Demasiado caro" stroke="var(--chart-2)" strokeWidth={2} dot={false} isAnimationActive={false} />
-          {optimal !== null ? <ReferenceLine x={optimal} stroke="var(--foreground)" strokeDasharray="4 4" /> : null}
-        </ComposedChart>
-      </ResponsiveContainer>
-    </Frame>
-  );
-}
-
-/** Curva de demanda (proporción que compraría) y su ingreso esperado por persona. */
+/**
+ * Gabor-Granger (regla §09): barras de intención de compra (%) combinadas con línea discontinua
+ * de ingreso esperado por participante.
+ */
 export function GgChart({ points, currency }: { points: GgPoint[]; currency: string }) {
+  const rows = points.map((p) => ({
+    price: p.price,
+    sharePct: Math.round(p.share * 100),
+    revenue: Number(p.revenue.toFixed(2)),
+    n: p.n,
+  }));
+  const maxN = points.reduce((m, p) => Math.max(m, p.n), 0);
   return (
-    <Frame title="Demanda declarada e ingreso esperado" caption={`Proporción que compraría a cada precio (${currency}) y precio × proporción.`}>
-      <ResponsiveContainer width="100%" height="100%">
-        <ComposedChart data={points} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
-          <CartesianGrid stroke="currentColor" strokeOpacity={0.12} />
-          <XAxis dataKey="price" tick={AXIS} />
-          <YAxis yAxisId="share" domain={[0, 1]} tickFormatter={pct} tick={AXIS} width={48} />
-          <YAxis yAxisId="rev" orientation="right" tick={AXIS} width={48} />
-          <Tooltip contentStyle={tooltipStyle} />
-          <Legend wrapperStyle={{ fontSize: 12, color: "var(--foreground)" }} />
-          <Line yAxisId="share" dataKey="share" name="Compraría" stroke="var(--chart-1)" strokeWidth={2} isAnimationActive={false} />
-          <Line yAxisId="rev" dataKey="revenue" name="Ingreso por persona" stroke="var(--chart-4)" strokeWidth={2} strokeDasharray="5 3" isAnimationActive={false} />
-        </ComposedChart>
-      </ResponsiveContainer>
-    </Frame>
+    <ChartFrame
+      title="Elasticidad de precio (Gabor-Granger)"
+      evidence="measured"
+      subtitle={`Precios en ${currency}`}
+      sampleLabel={maxN ? `n = ${maxN}` : undefined}
+      method="Barras = % compra · Línea discontinua = ingreso esperado"
+      exportFilename="precio-gabor-granger"
+    >
+      <div className="h-72 w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <ComposedChart data={rows} margin={{ top: 10, right: 20, left: 0, bottom: 8 }}>
+            <AesterosChartPatterns idPrefix="gg" />
+            <CartesianGrid {...GRID} vertical={false} />
+            <XAxis dataKey="price" tick={AXIS} />
+            <YAxis yAxisId="share" domain={[0, 100]} unit=" %" tick={AXIS} />
+            <YAxis yAxisId="rev" orientation="right" tick={AXIS} />
+            <Tooltip contentStyle={TIP} />
+            <Legend wrapperStyle={{ fontSize: 12 }} />
+            <Bar
+              yAxisId="share"
+              dataKey="sharePct"
+              name="Intención de compra (%)"
+              fill="var(--chart-1)"
+              radius={[5, 5, 0, 0]}
+              isAnimationActive={false}
+            />
+            <Line
+              yAxisId="rev"
+              type="monotone"
+              dataKey="revenue"
+              name={`Ingreso esperado (${currency})`}
+              stroke="var(--chart-2)"
+              strokeWidth={2.5}
+              strokeDasharray="6 3"
+              dot={{ r: 3.5, fill: "var(--chart-2)" }}
+              isAnimationActive={false}
+            />
+          </ComposedChart>
+        </ResponsiveContainer>
+      </div>
+    </ChartFrame>
   );
 }

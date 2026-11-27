@@ -4,6 +4,7 @@ import { StudyHeader } from "@/components/study-header";
 import { Alert } from "@/components/ui/alert";
 import { Block, Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { EvidenceBadge } from "@/components/ui/evidence-badge";
 import { SectionTitle } from "@/components/ui/section-title";
 import type { StudyRow, WebEyetrackingRunRow } from "@/lib/db/types";
 import { createClient } from "@/lib/supabase/server";
@@ -77,7 +78,7 @@ export async function WebEyetrackingOverview({
 
       {created ? (
         <Alert>
-          Estudio de Eyetracking Web creado. Comparte la liga mágica con tus
+          Estudio de Seguimiento ocular web creado. Comparte la liga para participantes con tus
           participantes
           {config.mode === "live_snippet"
             ? " e instala el snippet en el <head> del sitio objetivo."
@@ -118,9 +119,12 @@ export async function WebEyetrackingOverview({
       )}
 
       <Block className="space-y-3">
-        <SectionTitle icon="eye">
-          Pasos configurados ({config.steps.length})
-        </SectionTitle>
+        <div className="flex flex-wrap items-center gap-2">
+          <SectionTitle icon="mirada">
+            Pasos configurados ({config.steps.length})
+          </SectionTitle>
+          <EvidenceBadge kind="measured" />
+        </div>
         <ol className="space-y-2 text-sm">
           {config.steps.map((step, i) => {
             const metric = aggregate.steps.find((m) => m.stepId === step.id);
@@ -164,7 +168,7 @@ export async function WebEyetrackingOverview({
 
       {aggregate.totalRuns === 0 ? (
         <EmptyState icon="eye" title="Sin sesiones completadas todavía">
-          Comparte la liga mágica con participantes para empezar a registrar
+          Comparte la liga para participantes para empezar a registrar
           miradas, desplazamiento y cumplimiento por paso.
         </EmptyState>
       ) : (

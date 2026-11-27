@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
+import { EvidenceBadge } from "@/components/ui/evidence-badge";
 import { StatusBadge } from "@/components/ui/status-badge";
 import {
   diagnosticFindings,
@@ -41,9 +42,12 @@ export function SeoExecutiveSummary({ audit }: { audit: SeoAudit }) {
   return (
     <section aria-labelledby="seo-executive" className="space-y-4">
       <div>
-        <h2 id="seo-executive" className="text-lg font-semibold">
-          Resumen del diagnóstico
-        </h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="seo-executive" className="text-lg font-semibold">
+            Resumen del diagnóstico
+          </h2>
+          <EvidenceBadge kind="modeled" />
+        </div>
         <p className="mt-1 text-sm text-muted">
           Basado en las comprobaciones automáticas de esta auditoría. La
           puntuación es una heurística de Aesteros; no mide posiciones ni

@@ -421,9 +421,21 @@ export function VideoAttentionAffectViewer({
         {renderVideoStage(false)}
 
         <Card className="p-3">
-          <p className="mb-1.5 text-xs font-medium text-muted">
-            Línea de tiempo sincronizada (clic para saltar al instante):
-          </p>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <p className="font-medium text-muted">
+              Línea de tiempo sincronizada (clic para saltar al instante):
+            </p>
+            <div className="flex items-center gap-3 text-[11px] text-muted">
+              <span className="inline-flex items-center gap-1">
+                <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
+                Agrado
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span aria-hidden="true" className="size-2 rounded-full bg-danger" />
+                Fricción
+              </span>
+            </div>
+          </div>
           <div className="grid grid-cols-12 gap-1 sm:grid-cols-20">
             {timeline.map((bin) => {
               const isCurrent =
@@ -433,7 +445,7 @@ export function VideoAttentionAffectViewer({
                 val >= 15
                   ? "bg-primary/80"
                   : val <= -15
-                    ? "bg-amber-600/80"
+                    ? "bg-danger/80"
                     : "bg-foreground/30";
               return (
                 <button

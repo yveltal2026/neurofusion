@@ -3,7 +3,7 @@ import { newPasswordSchema, resetRequestSchema } from "./password-reset";
 
 describe("resetRequestSchema", () => {
   it("acepta un correo y le quita espacios", () => {
-    expect(resetRequestSchema.parse({ email: "  ana@frsko.com " }).email).toBe("ana@frsko.com");
+    expect(resetRequestSchema.parse({ email: "  ana@aesteros.com " }).email).toBe("ana@aesteros.com");
   });
 
   it("rechaza correos inválidos o vacíos", () => {

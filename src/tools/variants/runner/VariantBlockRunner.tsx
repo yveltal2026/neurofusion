@@ -236,8 +236,8 @@ export function VariantBlockRunner({
           ) : null}
         </div>
         <div role="alert" aria-live="assertive" className="h-20 text-center font-bold leading-none" data-testid="mark">
-          {mark === "error" ? <span className="text-7xl text-red-600">X</span> : null}
-          {mark === "slow" ? <span className="text-2xl text-red-600">Más rápido</span> : null}
+          {mark === "error" ? <span className="text-7xl text-danger">X</span> : null}
+          {mark === "slow" ? <span className="text-2xl text-danger">Más rápido</span> : null}
         </div>
       </div>
 
